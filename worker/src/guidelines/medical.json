@@ -1,0 +1,43 @@
+{
+  "version": "2026-01",
+  "authorities": ["ADA"],
+  "thresholds": {
+    "highSugarGrams": 25,
+    "veryHighSugarGrams": 40,
+    "highCarbGrams": 60,
+    "lowFiberGrams": 4,
+    "balancedMinProteinGrams": 20,
+    "balancedMinFiberGrams": 5,
+    "balancedMaxSugarGrams": 10
+  },
+  "highGlycemicKeywords": [
+    "soda",
+    "milkshake",
+    "sweet tea",
+    "lemonade",
+    "syrup",
+    "candied",
+    "caramel",
+    "frosting",
+    "cheesecake",
+    "brownie",
+    "sundae",
+    "glazed",
+    "sweet and sour",
+    "white rice",
+    "white pasta",
+    "fettuccine alfredo",
+    "waffle",
+    "pancake",
+    "churros",
+    "donut"
+  ],
+  "warnings": {
+    "highSugar": "High added/simple sugar may cause rapid post-meal blood glucose spikes (ADA glycemic guidance).",
+    "highGlycemicLoad": "High refined carbohydrate load with low fiber; consider pairing with protein/non-starchy vegetables (ADA guidance).",
+    "keywordMatch": "Contains sweet glazes, refined sugars, or high-glycemic carbohydrates (ADA guidance)."
+  },
+  "benefits": {
+    "balanced": "Balanced protein and dietary fiber support steadier post-meal blood glucose response (ADA guidance)."
+  }
+}
