@@ -73,21 +73,26 @@ describe('CleanPlate 2.0 client services', () => {
     secureStoreData.clear();
     asyncStorageData.clear();
     vi.clearAllMocks();
+    process.env.EXPO_PUBLIC_API_BASE_URL = 'https://cleanplate-worker.example.com';
     getLocalesMock.mockReturnValue([{ languageTag: 'nl-NL', languageCode: 'nl' }]);
   });
 
   it('test_device_id_persists_in_secure_store', async () => {
     const { getOrCreateDeviceId } = await import('../src/services/deviceId');
 
-    const firstId = await getOrCreateDeviceId();
-    expect(firstId).toMatch(
+    const [concurrentA, concurrentB] = await Promise.all([
+      getOrCreateDeviceId(),
+      getOrCreateDeviceId(),
+    ]);
+    expect(concurrentA).toBe(concurrentB);
+    expect(concurrentA).toMatch(
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
     );
     expect(setItemAsyncMock).toHaveBeenCalledTimes(1);
-    expect(setItemAsyncMock).toHaveBeenCalledWith('cleanplate_device_id', firstId);
+    expect(setItemAsyncMock).toHaveBeenCalledWith('cleanplate_device_id', concurrentA);
 
-    const secondId = await getOrCreateDeviceId();
-    expect(secondId).toBe(firstId);
+    const nextId = await getOrCreateDeviceId();
+    expect(nextId).toBe(concurrentA);
     expect(setItemAsyncMock).toHaveBeenCalledTimes(1);
   });
 
@@ -402,5 +407,63 @@ describe('CleanPlate 2.0 client services', () => {
       isPremium: false,
       isTrialing: false,
     });
+  });
+
+  it('presentPaywall returns restored and does not call presentPaywall() when presentPaywallIfNeeded returns NOT_PRESENTED', async () => {
+    process.env.EXPO_PUBLIC_RC_APPLE_KEY = 'appl_test_key';
+    vi.resetModules();
+
+    const presentPaywallIfNeededMock = vi.fn(async () => 'NOT_PRESENTED');
+    const presentPaywallMock = vi.fn(async () => 'CANCELLED');
+
+    vi.doMock('react-native', () => ({
+      Platform: { OS: 'ios' },
+      Linking: { openURL: vi.fn(async () => true) },
+    }));
+    vi.doMock('react-native-purchases', () => ({
+      default: {
+        configure: vi.fn(),
+        isConfigured: vi.fn(async () => true),
+        getAppUserID: vi.fn(async () => '$RCAnonymousID:already-pro'),
+        getCustomerInfo: vi.fn(),
+        restorePurchases: vi.fn(),
+      },
+    }));
+    vi.doMock('react-native-purchases-ui', () => ({
+      default: {
+        presentPaywallIfNeeded: presentPaywallIfNeededMock,
+        presentPaywall: presentPaywallMock,
+        presentCustomerCenter: vi.fn(),
+      },
+      PAYWALL_RESULT: {
+        NOT_PRESENTED: 'NOT_PRESENTED',
+        ERROR: 'ERROR',
+        CANCELLED: 'CANCELLED',
+        PURCHASED: 'PURCHASED',
+        RESTORED: 'RESTORED',
+      },
+    }));
+
+    const purchases = await import('../src/services/purchases');
+    const outcome = await purchases.presentPaywall();
+
+    expect(outcome).toBe('restored');
+    expect(presentPaywallIfNeededMock).toHaveBeenCalledTimes(1);
+    expect(presentPaywallMock).not.toHaveBeenCalled();
+  });
+
+  it('throws a clear error when EXPO_PUBLIC_API_BASE_URL is empty', async () => {
+    delete process.env.EXPO_PUBLIC_API_BASE_URL;
+    vi.resetModules();
+
+    const { analyzeMenuImages } = await import('../src/services/api');
+    await expect(
+      analyzeMenuImages(['file:///menu.jpg'], makeProfile('p1'), undefined, {
+        fetchFn: vi.fn() as unknown as typeof fetch,
+        prepareImages: async () => ['base64-image'],
+        getDeviceId: async () => 'device-uuid-123',
+        getAppUserId: async () => 'rc-user-123',
+      }),
+    ).rejects.toThrow(/EXPO_PUBLIC_API_BASE_URL/);
   });
 });

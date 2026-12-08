@@ -130,19 +130,17 @@ export async function presentPaywall(): Promise<PaywallOutcome> {
 
     const { default: RevenueCatUI, PAYWALL_RESULT } = await getPurchasesUIModule();
 
-    let result = await RevenueCatUI.presentPaywallIfNeeded({
+    const result = await RevenueCatUI.presentPaywallIfNeeded({
       requiredEntitlementIdentifier: ENTITLEMENT_ID,
       displayCloseButton: true,
     });
-
-    if (result === PAYWALL_RESULT.NOT_PRESENTED) {
-      result = await RevenueCatUI.presentPaywall({ displayCloseButton: true });
-    }
 
     switch (result) {
       case PAYWALL_RESULT.PURCHASED:
         return 'purchased';
       case PAYWALL_RESULT.RESTORED:
+      case PAYWALL_RESULT.NOT_PRESENTED:
+        // NOT_PRESENTED means the user already owns "Clean Plate Premium".
         return 'restored';
       case PAYWALL_RESULT.CANCELLED:
         return 'cancelled';

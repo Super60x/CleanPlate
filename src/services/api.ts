@@ -104,7 +104,14 @@ async function safeGetAppUserId(): Promise<string> {
 }
 
 function getResolvedBaseUrl(): string {
-  return (API_BASE_URL || (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim()).replace(/\/+$/, '');
+  const baseUrl = (API_BASE_URL || (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim()).replace(
+    /\/+$/,
+    '',
+  );
+  if (!baseUrl) {
+    throw new Error('Missing EXPO_PUBLIC_API_BASE_URL configuration.');
+  }
+  return baseUrl;
 }
 
 function getResolvedAppToken(): string {

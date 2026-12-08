@@ -68,6 +68,8 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       setTableProfiles(tables);
       setScanHistory(history);
       setOnboardingState(completed);
+    } catch (error) {
+      console.warn('Failed to load profile data from storage:', error);
     } finally {
       setIsLoading(false);
     }

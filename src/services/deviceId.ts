@@ -24,17 +24,29 @@ function generateUuidV4(): string {
   });
 }
 
+let inflightDeviceIdPromise: Promise<string> | null = null;
+
 /**
  * Returns a stable device UUID persisted in Keychain (`expo-secure-store`)
  * so the 1-free-scan quota survives app reinstalls.
  */
 export async function getOrCreateDeviceId(): Promise<string> {
-  const existing = await SecureStore.getItemAsync(DEVICE_ID_KEY);
-  if (typeof existing === 'string' && existing.trim().length > 0) {
-    return existing.trim();
+  if (inflightDeviceIdPromise) {
+    return inflightDeviceIdPromise;
   }
 
-  const created = generateUuidV4();
-  await SecureStore.setItemAsync(DEVICE_ID_KEY, created);
-  return created;
+  inflightDeviceIdPromise = (async () => {
+    const existing = await SecureStore.getItemAsync(DEVICE_ID_KEY);
+    if (typeof existing === 'string' && existing.trim().length > 0) {
+      return existing.trim();
+    }
+
+    const created = generateUuidV4();
+    await SecureStore.setItemAsync(DEVICE_ID_KEY, created);
+    return created;
+  })().finally(() => {
+    inflightDeviceIdPromise = null;
+  });
+
+  return inflightDeviceIdPromise;
 }
