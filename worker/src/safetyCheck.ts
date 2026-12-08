@@ -78,14 +78,7 @@ function matchesAnyKeyword(text: string, keywords: readonly string[]): string | 
 }
 
 function buildDishSearchText(dish: DishScore): string {
-  return [
-    dish.dishName,
-    dish.translatedName ?? '',
-    ...dish.benefits,
-    ...dish.modeInsights,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  return [dish.dishName, dish.translatedName ?? ''].filter(Boolean).join(' ');
 }
 
 function hasMode(profile: BodyProfile, mode: BodyMode): boolean {
@@ -136,13 +129,20 @@ function addCitations(ctx: CheckContext, authorities: readonly string[]): void {
   }
 }
 
-function isExplicitlyLabeledSafeFor(dishText: string, ruleId: string): boolean {
+function isExplicitlyLabeledSafeFor(
+  dishText: string,
+  ruleId: string,
+  context: 'allergen' | 'dietary',
+): boolean {
   const lower = dishText.toLowerCase();
   if (ruleId === 'wheat_gluten') {
     return /\bgluten[-\s]?free\b/.test(lower);
   }
   if (ruleId === 'milk') {
-    return /\b(dairy[-\s]?free|lactose[-\s]?free|vegan|plant[-\s]?based)\b/.test(lower);
+    // Lactose-free dairy still contains milk proteins (casein/whey), so it must never bypass a milk allergy check.
+    return context === 'dietary'
+      ? /\b(dairy[-\s]?free|lactose[-\s]?free|vegan|plant[-\s]?based)\b/.test(lower)
+      : /\b(dairy[-\s]?free|vegan|plant[-\s]?based)\b/.test(lower);
   }
   if (ruleId === 'vegan') {
     return /\bvegan\b/.test(lower);
@@ -170,7 +170,7 @@ function applyAllergenAndDietaryTier(
     );
 
     if (matchedRule) {
-      if (isExplicitlyLabeledSafeFor(dishText, matchedRule.id)) {
+      if (isExplicitlyLabeledSafeFor(dishText, matchedRule.id, 'allergen')) {
         continue;
       }
       const hit = matchesAnyKeyword(dishText, [rawAllergen, ...matchedRule.keywords]);
@@ -192,7 +192,7 @@ function applyAllergenAndDietaryTier(
     if (style === 'none') continue;
 
     if (style === 'gluten_free') {
-      if (isExplicitlyLabeledSafeFor(dishText, 'wheat_gluten')) continue;
+      if (isExplicitlyLabeledSafeFor(dishText, 'wheat_gluten', 'dietary')) continue;
       const glutenRule = allergensData.allergens.find((a) => a.id === 'wheat_gluten');
       if (glutenRule && matchesAnyKeyword(dishText, glutenRule.keywords)) {
         escalate(ctx, 'avoid', 2);
@@ -203,7 +203,7 @@ function applyAllergenAndDietaryTier(
     }
 
     if (style === 'dairy_free') {
-      if (isExplicitlyLabeledSafeFor(dishText, 'milk')) continue;
+      if (isExplicitlyLabeledSafeFor(dishText, 'milk', 'dietary')) continue;
       const dairyRule = allergensData.allergens.find((a) => a.id === 'milk');
       if (dairyRule && matchesAnyKeyword(dishText, dairyRule.keywords)) {
         escalate(ctx, 'avoid', 2);
@@ -213,7 +213,7 @@ function applyAllergenAndDietaryTier(
       continue;
     }
 
-    if (isExplicitlyLabeledSafeFor(dishText, style)) continue;
+    if (isExplicitlyLabeledSafeFor(dishText, style, 'dietary')) continue;
     const dietaryRule =
       allergensData.dietaryRules[style as Exclude<DietaryStyle, 'none' | 'gluten_free' | 'dairy_free'>];
     if (dietaryRule && matchesAnyKeyword(dishText, dietaryRule.disallowedKeywords)) {

@@ -300,4 +300,70 @@ describe('safetyCheck deterministic post-check & guidelines', () => {
     expect(cilantro.safetyStatus).toBe('avoid');
     expect(cilantro.score).toBeLessThanOrEqual(2);
   });
+
+  it('does not let lactose-free bypass milk allergy check', () => {
+    const milkAllergyProfile = makeProfile({
+      allergens: ['milk'],
+    });
+    const lactoseFreeYogurt = makeDish({
+      id: 'lf-yogurt',
+      dishName: 'Lactose-Free Greek Yogurt Parfait',
+      score: 8,
+      safetyStatus: 'safe',
+    });
+
+    const [checkedAllergy] = applySafetyPostCheck([lactoseFreeYogurt], milkAllergyProfile);
+    expect(checkedAllergy.safetyStatus).toBe('avoid');
+    expect(checkedAllergy.score).toBeLessThanOrEqual(2);
+    expect(checkedAllergy.sourceCitations).toContain('FDA');
+
+    const dairyFreeDietaryProfile = makeProfile({
+      dietaryStyles: ['dairy_free'],
+    });
+    const [checkedDietary] = applySafetyPostCheck([lactoseFreeYogurt], dairyFreeDietaryProfile);
+    expect(checkedDietary.safetyStatus).toBe('safe');
+  });
+
+  it('matches hazards and safe labels only against dish identity, not LLM benefits or modeInsights', () => {
+    const wheatAllergyProfile = makeProfile({
+      allergens: ['wheat'],
+    });
+    const gfDietaryProfile = makeProfile({
+      dietaryStyles: ['gluten_free'],
+    });
+    const fettuccine = makeDish({
+      id: 'wheat-fettuccine',
+      dishName: 'Wheat Fettuccine Alfredo',
+      score: 7,
+      safetyStatus: 'safe',
+      modeInsights: ['Ask for gluten-free pasta substitution'],
+    });
+
+    const [checkedWheat] = applySafetyPostCheck([fettuccine], wheatAllergyProfile);
+    expect(checkedWheat.safetyStatus).toBe('avoid');
+    expect(checkedWheat.score).toBeLessThanOrEqual(2);
+
+    const [checkedGf] = applySafetyPostCheck([fettuccine], gfDietaryProfile);
+    expect(checkedGf.safetyStatus).toBe('avoid');
+    expect(checkedGf.score).toBeLessThanOrEqual(2);
+
+    const glp1Profile = makeProfile({
+      primaryMode: 'weight_loss_glp1',
+      glp1Mode: true,
+    });
+    const steamedCod = makeDish({
+      id: 'steamed-cod',
+      dishName: 'Steamed Lemon Cod & Greens',
+      score: 9,
+      safetyStatus: 'safe',
+      calories: 360,
+      macros: { protein: 36, carbs: 8, fat: 12, sodium: 410, fiber: 4 },
+      modeInsights: ['Lighter than deep fried alternatives'],
+      benefits: ['High lean protein without heavy sauces'],
+    });
+
+    const [checkedCod] = applySafetyPostCheck([steamedCod], glp1Profile);
+    expect(checkedCod.safetyStatus).toBe('safe');
+    expect(checkedCod.warnings).toHaveLength(0);
+  });
 });
