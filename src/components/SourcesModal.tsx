@@ -31,10 +31,7 @@ export function SourcesModal({ visible, onClose }: SourcesModalProps) {
   const handleOpenSource = async (source: OfficialSource) => {
     void Haptics.selectionAsync();
     try {
-      const supported = await Linking.canOpenURL(source.url);
-      if (supported) {
-        await Linking.openURL(source.url);
-      }
+      await Linking.openURL(source.url);
     } catch (error) {
       console.warn('Could not open source URL:', source.url, error);
     }

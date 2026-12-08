@@ -55,6 +55,7 @@ export default function OnboardingScreen() {
   const [avoidInput, setAvoidInput] = useState('');
   const [sourcesVisible, setSourcesVisible] = useState(false);
   const [isFinishing, setIsFinishing] = useState(false);
+  const [paywallError, setPaywallError] = useState<string | null>(null);
 
   const trimmedName = draft.firstName.trim();
 
@@ -79,37 +80,54 @@ export default function OnboardingScreen() {
     });
   }, []);
 
+  const persistAndEnterApp = useCallback(async () => {
+    const safeDraft: OnboardingDraft = {
+      ...draft,
+      primaryMode: draft.primaryMode ?? 'clean_fitness',
+    };
+    const profile = buildProfileFromDraft(safeDraft);
+    await saveProfile(profile);
+    await completeOnboarding(true);
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    router.replace('/(tabs)');
+  }, [draft, saveProfile, completeOnboarding, router]);
+
   const finalizeOnboarding = useCallback(async () => {
     if (isFinishing) return;
+    setPaywallError(null);
     setIsFinishing(true);
     try {
-      const safeDraft: OnboardingDraft = {
-        ...draft,
-        primaryMode: draft.primaryMode ?? 'clean_fitness',
-      };
-      const profile = buildProfileFromDraft(safeDraft);
-      await saveProfile(profile);
-      await completeOnboarding(true);
-      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      router.replace('/(tabs)');
+      await persistAndEnterApp();
     } catch (error) {
       console.warn('Failed to complete onboarding:', error);
       setIsFinishing(false);
     }
-  }, [isFinishing, draft, saveProfile, completeOnboarding, router]);
+  }, [isFinishing, persistAndEnterApp]);
 
   const handleOpenPaywall = useCallback(async () => {
     if (isFinishing) return;
+    setPaywallError(null);
     setIsFinishing(true);
     try {
-      await presentPaywall();
+      const outcome = await presentPaywall();
+      if (outcome === 'purchased' || outcome === 'restored') {
+        await persistAndEnterApp();
+        return;
+      }
+      if (outcome === 'error') {
+        setPaywallError(
+          "Couldn't open subscription plans right now — you can try 1 free scan first or retry.",
+        );
+      }
+      setIsFinishing(false);
     } catch (error) {
       console.warn('Paywall presentation error:', error);
-    } finally {
+      setPaywallError(
+        "Couldn't open subscription plans right now — you can try 1 free scan first or retry.",
+      );
       setIsFinishing(false);
     }
-    await finalizeOnboarding();
-  }, [isFinishing, presentPaywall, finalizeOnboarding]);
+  }, [isFinishing, presentPaywall, persistAndEnterApp]);
 
   const handleSelectPrimaryMode = (mode: BodyMode) => {
     void Haptics.selectionAsync();
@@ -692,7 +710,7 @@ export default function OnboardingScreen() {
             <View style={styles.sectionBlock}>
               <Text style={styles.blockLabel}>TOP ALLERGENS (FDA 9 + EU 14)</Text>
               <View style={styles.chipWrap}>
-                {TOP_ALLERGENS.slice(0, 9).map((opt) => {
+                {TOP_ALLERGENS.map((opt) => {
                   const selected = draft.allergens.includes(opt.id);
                   return (
                     <Pressable
@@ -988,6 +1006,17 @@ export default function OnboardingScreen() {
                 </View>
               ))}
             </View>
+
+            {paywallError ? (
+              <View style={styles.paywallErrorCard} accessibilityRole="alert">
+                <Ionicons
+                  name="information-circle-outline"
+                  size={18}
+                  color={colors.safety.caution.text}
+                />
+                <Text style={styles.paywallErrorText}>{paywallError}</Text>
+              </View>
+            ) : null}
 
             <Text style={styles.trialFootnote}>
               No charge today. Cancel anytime before day 7 in your App Store or
@@ -1676,6 +1705,21 @@ const styles = StyleSheet.create({
   benefitText: {
     ...typography.body,
     color: colors.textPrimary,
+    flex: 1,
+  },
+  paywallErrorCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.sm,
+    backgroundColor: colors.safety.caution.bg,
+    borderWidth: 1,
+    borderColor: colors.safety.caution.border,
+    borderRadius: radius.md,
+    padding: spacing.md,
+  },
+  paywallErrorText: {
+    ...typography.bodySmall,
+    color: colors.safety.caution.text,
     flex: 1,
   },
   trialFootnote: {

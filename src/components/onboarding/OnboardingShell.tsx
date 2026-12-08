@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   topBarSide: {
-    width: 44,
+    minWidth: 44,
     alignItems: 'flex-start',
     justifyContent: 'center',
   },

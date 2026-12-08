@@ -78,6 +78,7 @@ export function CalibrationStep({ draft, onComplete }: CalibrationStepProps) {
 
     return () => {
       pulseLoop.stop();
+      progressAnim.stopAnimation();
       progressAnim.removeListener(listenerId);
       timers.forEach((t) => clearTimeout(t));
     };
