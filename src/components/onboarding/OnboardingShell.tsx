@@ -28,6 +28,7 @@ export interface OnboardingShellProps {
   onPrimaryCta?: () => void;
   primaryCtaDisabled?: boolean;
   primaryCtaLoading?: boolean;
+  primaryCtaTone?: 'charcoal' | 'accent';
   secondaryCtaLabel?: string;
   onSecondaryCta?: () => void;
   scrollable?: boolean;
@@ -47,6 +48,7 @@ export function OnboardingShell({
   onPrimaryCta,
   primaryCtaDisabled = false,
   primaryCtaLoading = false,
+  primaryCtaTone = 'charcoal',
   secondaryCtaLabel,
   onSecondaryCta,
   scrollable = true,
@@ -168,9 +170,11 @@ export function OnboardingShell({
                   <Text style={styles.rightActionText}>{rightActionLabel}</Text>
                 </Pressable>
               ) : (
-                <Text style={styles.stepCounter}>
-                  {stepIndex + 1}/{totalSteps}
-                </Text>
+                <View style={styles.stepCounterPill}>
+                  <Text style={styles.stepCounter}>
+                    {stepIndex + 1}/{totalSteps}
+                  </Text>
+                </View>
               )}
             </View>
           </View>
@@ -196,9 +200,14 @@ export function OnboardingShell({
               disabled={primaryCtaDisabled || primaryCtaLoading}
               style={({ pressed }) => [
                 styles.primaryButton,
+                primaryCtaTone === 'accent' && styles.primaryButtonAccent,
                 (primaryCtaDisabled || primaryCtaLoading) &&
                   styles.primaryButtonDisabled,
-                pressed && !primaryCtaDisabled && styles.primaryButtonPressed,
+                pressed &&
+                  !primaryCtaDisabled &&
+                  (primaryCtaTone === 'accent'
+                    ? styles.primaryButtonAccentPressed
+                    : styles.primaryButtonPressed),
               ]}
               accessibilityRole="button"
               accessibilityState={{ disabled: primaryCtaDisabled || primaryCtaLoading }}
@@ -294,11 +303,19 @@ const styles = StyleSheet.create({
   progressFill: {
     height: '100%',
     borderRadius: radius.pill,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
+  },
+  stepCounterPill: {
+    backgroundColor: colors.accentSoft,
+    borderWidth: 1,
+    borderColor: colors.accentMuted,
+    borderRadius: radius.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
   },
   stepCounter: {
-    ...typography.caption,
-    color: colors.textMuted,
+    ...typography.micro,
+    color: colors.accentDark,
     fontVariant: ['tabular-nums'],
   },
   rightActionText: {
@@ -329,7 +346,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   primaryButton: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.textPrimary,
     borderRadius: radius.pill,
     paddingVertical: 16,
     paddingHorizontal: spacing.xl,
@@ -339,8 +356,15 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     ...shadows.elevated,
   },
+  primaryButtonAccent: {
+    backgroundColor: colors.accent,
+  },
   primaryButtonPressed: {
-    backgroundColor: colors.primaryDark,
+    backgroundColor: '#332D27',
+    transform: [{ scale: 0.99 }],
+  },
+  primaryButtonAccentPressed: {
+    backgroundColor: colors.accentDark,
     transform: [{ scale: 0.99 }],
   },
   primaryButtonDisabled: {

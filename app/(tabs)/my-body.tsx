@@ -29,6 +29,8 @@ import {
   DIETARY_STYLE_OPTIONS,
   TOP_ALLERGENS,
 } from '../../src/components/onboarding/onboardingLogic';
+import { APP_IMAGES } from '../../src/assets/media';
+import { EditorialPhotoBanner } from '../../src/components/FoodCollageHero';
 import { SourcesModal } from '../../src/components/SourcesModal';
 import { useProfile } from '../../src/contexts/ProfileContext';
 import { useSubscription } from '../../src/contexts/SubscriptionContext';
@@ -325,6 +327,13 @@ export default function MyBodyScreen() {
           </Text>
         </View>
 
+        <EditorialPhotoBanner
+          source={APP_IMAGES.coupleDining}
+          eyebrow="DINING PROFILE"
+          title="Tailored to your body, every table."
+          height={124}
+        />
+
         {/* Prominent Replay Onboarding Action */}
         <Pressable
           onPress={() => void handleReplayOnboarding()}
@@ -336,7 +345,7 @@ export default function MyBodyScreen() {
           accessibilityLabel="Replay Onboarding"
         >
           <View style={styles.replayIconWrap}>
-            <Ionicons name="refresh-outline" size={20} color={colors.primaryDark} />
+            <Ionicons name="refresh-outline" size={20} color={colors.accent} />
           </View>
           <View style={styles.replayTextWrap}>
             <Text style={styles.replayTitle}>Replay Onboarding</Text>
@@ -344,7 +353,7 @@ export default function MyBodyScreen() {
               Restart the guided body setup from Screen 1
             </Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.primaryDark} />
+          <Ionicons name="chevron-forward" size={18} color={colors.accentDark} />
         </Pressable>
 
         {/* Body & Life Modes Card */}
@@ -354,11 +363,18 @@ export default function MyBodyScreen() {
           <View style={styles.chipGrid}>
             {BODY_MODE_LIST.map((mode) => {
               const selected = profile.primaryMode === mode.id;
+              const modeAccent = colors.modes[mode.id];
               return (
                 <Pressable
                   key={mode.id}
                   onPress={() => handleSelectPrimaryMode(mode.id)}
-                  style={[styles.modeChip, selected && styles.modeChipActive]}
+                  style={[
+                    styles.modeChip,
+                    selected && {
+                      backgroundColor: modeAccent,
+                      borderColor: modeAccent,
+                    },
+                  ]}
                 >
                   <View
                     style={[
@@ -366,7 +382,7 @@ export default function MyBodyScreen() {
                       {
                         backgroundColor: selected
                           ? colors.textOnPrimary
-                          : colors.modes[mode.id],
+                          : modeAccent,
                       },
                     ]}
                   />
@@ -1062,7 +1078,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     ...typography.micro,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     letterSpacing: 1,
   },
   title: {
@@ -1077,10 +1093,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.accentSoft,
     borderRadius: radius.xl,
     borderWidth: 1,
-    borderColor: colors.primaryMuted,
+    borderColor: colors.accentMuted,
     paddingHorizontal: spacing.base,
     paddingVertical: 14,
     ...shadows.card,
@@ -1094,7 +1110,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.primaryMuted,
+    borderColor: colors.accentMuted,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1105,7 +1121,7 @@ const styles = StyleSheet.create({
   replayTitle: {
     ...typography.label,
     fontSize: 15,
-    color: colors.primaryDark,
+    color: colors.accentDark,
   },
   replaySubtitle: {
     ...typography.caption,

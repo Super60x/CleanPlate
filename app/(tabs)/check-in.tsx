@@ -15,6 +15,8 @@ import type {
   MealReaction,
   PostMealSymptom,
 } from '../../shared/types';
+import { APP_IMAGES } from '../../src/assets/media';
+import { EditorialPhotoBanner } from '../../src/components/FoodCollageHero';
 import { useProfile } from '../../src/contexts/ProfileContext';
 import {
   colors,
@@ -305,6 +307,12 @@ export default function CheckInScreen() {
             triggers and safe favorites.
           </Text>
         </View>
+
+        <EditorialPhotoBanner
+          source={APP_IMAGES.freshProduceCollage}
+          eyebrow="BODY & FOOD JOURNAL"
+          title="Track how meals make you feel."
+        />
 
         {/* Section 1: "How Do You Feel Right Now?" Quick Logger */}
         <View style={styles.card}>
@@ -656,7 +664,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     ...typography.micro,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     letterSpacing: 1,
   },
   title: {
@@ -678,7 +686,7 @@ const styles = StyleSheet.create({
   },
   cardEyebrow: {
     ...typography.micro,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     letterSpacing: 0.9,
   },
   cardTitle: {
@@ -766,7 +774,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
     borderRadius: radius.lg,
     paddingVertical: 14,
   },

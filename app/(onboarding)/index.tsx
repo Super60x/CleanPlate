@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import {
+  Image,
   Pressable,
   StyleSheet,
   Switch,
@@ -17,6 +18,11 @@ import type {
   PeriodSymptom,
   Trimester,
 } from '../../shared/types';
+import { APP_IMAGES } from '../../src/assets/media';
+import {
+  EditorialPhotoBanner,
+  FoodCollageHero,
+} from '../../src/components/FoodCollageHero';
 import { SourcesModal } from '../../src/components/SourcesModal';
 import { CalibrationStep } from '../../src/components/onboarding/CalibrationStep';
 import { OnboardingShell } from '../../src/components/onboarding/OnboardingShell';
@@ -41,6 +47,33 @@ import { useSubscription } from '../../src/contexts/SubscriptionContext';
 import { colors, radius, shadows, spacing, typography } from '../../src/theme/tokens';
 
 type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
+
+function getBranchBanner(mode: BodyMode | null | undefined) {
+  switch (mode) {
+    case 'pregnancy':
+    case 'period_cycle':
+      return {
+        source: APP_IMAGES.heroDiningWoman,
+        eyebrow: 'YOUR BODY TODAY',
+        title: 'Nourishing meals without the second-guessing.',
+      };
+    case 'weight_loss_glp1':
+    case 'blood_sugar_pcos':
+      return {
+        source: APP_IMAGES.manDiningHealthy,
+        eyebrow: 'BALANCED PLATES',
+        title: 'Protein-first picks that actually satisfy.',
+      };
+    case 'allergies_gut':
+    case 'clean_fitness':
+    default:
+      return {
+        source: APP_IMAGES.freshProduceCollage,
+        eyebrow: 'TAILORED GUARDRAILS',
+        title: 'Real ingredients, checked for your body.',
+      };
+  }
+}
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -236,10 +269,15 @@ export default function OnboardingScreen() {
       case 0:
         return (
           <View style={styles.stepContainer}>
+            <FoodCollageHero
+              mainImage={APP_IMAGES.heroDiningWoman}
+              topRightImage={APP_IMAGES.freshProduceCollage}
+              bottomRightImage={APP_IMAGES.coupleDining}
+              caption="Real Menus · Real Food"
+              height={184}
+            />
+
             <View style={styles.brandRow}>
-              <View style={styles.brandMark}>
-                <Ionicons name="leaf" size={18} color={colors.textOnPrimary} />
-              </View>
               <Text style={styles.brandName}>Clean Plate</Text>
               <View style={styles.versionPill}>
                 <Text style={styles.versionPillText}>MENU INTELLIGENCE</Text>
@@ -251,41 +289,22 @@ export default function OnboardingScreen() {
                 Know the best 3 dishes on any menu — for your body today.
               </Text>
               <Text style={styles.leadSubtitle}>
-                Snap a menu photo in any language. Get instant safety flags,
-                macro clarity, and polite Waiter Hacks tailored to your life stage.
+                Snap a menu in any language for instant safety flags, macro
+                clarity, and polite Waiter Hacks.
               </Text>
             </View>
 
-            {/* Visual Menu-to-Top-3 Transformation Preview */}
+            {/* Compact Menu-to-Top-3 Transformation Preview */}
             <View style={styles.transformCard}>
-              <View style={styles.menuSnippetBox}>
-                <View style={styles.snippetHeader}>
-                  <Ionicons name="camera-outline" size={14} color={colors.textMuted} />
-                  <Text style={styles.snippetLabel}>ANY RESTAURANT MENU</Text>
-                </View>
-                <Text style={styles.menuLine}>
-                  • Burrata & Prosciutto Flatbread — $19
-                </Text>
-                <Text style={styles.menuLine}>
-                  • Classic Caesar w/ House Dressing — $16
-                </Text>
-                <Text style={styles.menuLine}>
-                  • Herb-Grilled Wild Salmon & Greens — $28
-                </Text>
-              </View>
-
               <View style={styles.transformArrowRow}>
-                <View style={styles.transformLine} />
                 <View style={styles.transformBadge}>
-                  <Ionicons name="sparkles" size={13} color={colors.textOnPrimary} />
+                  <Ionicons name="sparkles" size={12} color={colors.textOnPrimary} />
                   <Text style={styles.transformBadgeText}>3 SEC SCAN</Text>
                 </View>
-                <View style={styles.transformLine} />
+                <Text style={styles.topPicksLabel}>INSTANT TOP PICKS</Text>
               </View>
 
               <View style={styles.topPicksBox}>
-                <Text style={styles.topPicksLabel}>YOUR TOP 3 PICKS</Text>
-
                 <View style={styles.previewPickRow}>
                   <View style={styles.previewScoreHigh}>
                     <Text style={styles.previewScoreHighText}>9.4</Text>
@@ -295,7 +314,7 @@ export default function OnboardingScreen() {
                       Herb-Grilled Wild Salmon
                     </Text>
                     <Text style={styles.previewDishMeta}>
-                      Safe • 41g protein • Low mercury • Anti-inflammatory
+                      Safe • 41g protein • Low mercury
                     </Text>
                   </View>
                 </View>
@@ -323,7 +342,7 @@ export default function OnboardingScreen() {
                       Classic Caesar — Flagged
                     </Text>
                     <Text style={styles.previewDishMeta}>
-                      Caution • Raw egg dressing • Tap for clean swap
+                      Caution • Raw egg dressing • Clean swap ready
                     </Text>
                   </View>
                 </View>
@@ -336,6 +355,12 @@ export default function OnboardingScreen() {
       case 1:
         return (
           <View style={styles.stepContainer}>
+            <EditorialPhotoBanner
+              source={APP_IMAGES.coupleDining}
+              eyebrow="EAT OUT WITH CONFIDENCE"
+              title="Built for real dinners, not spreadsheets."
+            />
+
             <Text style={styles.eyebrow}>PERSONALIZE YOUR GUIDE</Text>
             <Text style={styles.h1Title}>What should we call you?</Text>
             <Text style={styles.subtitle}>
@@ -378,6 +403,23 @@ export default function OnboardingScreen() {
       case 2:
         return (
           <View style={styles.stepContainer}>
+            <View style={styles.miniPhotoStrip}>
+              {[
+                APP_IMAGES.heroDiningWoman,
+                APP_IMAGES.manDiningHealthy,
+                APP_IMAGES.freshProduceCollage,
+              ].map((img, idx) => (
+                <View key={idx} style={styles.miniPhotoTile}>
+                  <Image
+                    source={img}
+                    style={styles.miniPhotoImg}
+                    resizeMode="cover"
+                    accessibilityIgnoresInvertColors
+                  />
+                </View>
+              ))}
+            </View>
+
             <Text style={styles.eyebrow}>YOUR BODY RIGHT NOW</Text>
             <Text style={styles.h1Title}>
               {trimmedName
@@ -401,7 +443,7 @@ export default function OnboardingScreen() {
                       styles.modeCard,
                       selected && {
                         borderColor: accent,
-                        backgroundColor: colors.surface,
+                        backgroundColor: `${accent}12`,
                       },
                       pressed && styles.cardPressed,
                     ]}
@@ -412,9 +454,7 @@ export default function OnboardingScreen() {
                       style={[
                         styles.modeIconWrap,
                         {
-                          backgroundColor: selected
-                            ? accent
-                            : colors.surfaceElevated,
+                          backgroundColor: selected ? accent : `${accent}1A`,
                         },
                       ]}
                     >
@@ -503,9 +543,16 @@ export default function OnboardingScreen() {
         );
 
       /* ───────────────────── SCREEN 4: DYNAMIC BRANCHING FOLLOW-UP ───────────────────── */
-      case 3:
+      case 3: {
+        const branchBanner = getBranchBanner(draft.primaryMode);
         return (
           <View style={styles.stepContainer}>
+            <EditorialPhotoBanner
+              source={branchBanner.source}
+              eyebrow={branchBanner.eyebrow}
+              title={branchBanner.title}
+              height={120}
+            />
             <Text style={styles.eyebrow}>{branchConfig.eyebrow}</Text>
             <Text style={styles.h1Title}>{branchConfig.title}</Text>
             <Text style={styles.subtitle}>{branchConfig.subtitle}</Text>
@@ -681,11 +728,17 @@ export default function OnboardingScreen() {
             ) : null}
           </View>
         );
+      }
 
       /* ───────────────────── SCREEN 5: DIETARY STYLE & HARD "NEVER"S ───────────────────── */
       case 4:
         return (
           <View style={styles.stepContainer}>
+            <EditorialPhotoBanner
+              source={APP_IMAGES.freshProduceCollage}
+              eyebrow="REAL INGREDIENTS"
+              title="Carrots to shellfish — we check every dish."
+            />
             <Text style={styles.eyebrow}>NON-NEGOTIABLES</Text>
             <Text style={styles.h1Title}>
               {trimmedName
@@ -793,6 +846,11 @@ export default function OnboardingScreen() {
       case 5:
         return (
           <View style={styles.stepContainer}>
+            <EditorialPhotoBanner
+              source={APP_IMAGES.friendsTableMode}
+              eyebrow="AT THE TABLE"
+              title="No more squinting at menus or guessing."
+            />
             <Text style={styles.eyebrow}>DINING OUT REALITY</Text>
             <Text style={styles.h1Title}>
               {trimmedName
@@ -846,6 +904,11 @@ export default function OnboardingScreen() {
       case 6:
         return (
           <View style={styles.stepContainer}>
+            <EditorialPhotoBanner
+              source={APP_IMAGES.menuTable}
+              eyebrow="TRANSPARENT STANDARDS"
+              title="Grounded in FDA, EU 1169/2011, NHS & ACOG."
+            />
             <View style={styles.groundedBadge}>
               <Ionicons
                 name="shield-checkmark"
@@ -963,8 +1026,13 @@ export default function OnboardingScreen() {
       default:
         return (
           <View style={styles.stepContainer}>
+            <EditorialPhotoBanner
+              source={APP_IMAGES.friendsTableMode}
+              eyebrow="START TONIGHT"
+              title="Your first restaurant menu scan is on us."
+            />
             <View style={styles.trialBadge}>
-              <Ionicons name="sparkles" size={14} color={colors.primaryDark} />
+              <Ionicons name="sparkles" size={14} color={colors.accentDark} />
               <Text style={styles.trialBadgeText}>7-DAY FREE TRIAL</Text>
             </View>
 
@@ -1069,6 +1137,7 @@ export default function OnboardingScreen() {
         primaryCtaLabel={primaryCtaLabel}
         primaryCtaDisabled={!canAdvance}
         primaryCtaLoading={isFinishing}
+        primaryCtaTone={step === 0 || step === 9 ? 'accent' : 'charcoal'}
         onPrimaryCta={isPaywall ? handleOpenPaywall : goNext}
         secondaryCtaLabel={isPaywall ? 'Try 1 Free Scan First' : undefined}
         onSecondaryCta={isPaywall ? finalizeOnboarding : undefined}
@@ -1110,27 +1179,48 @@ const styles = StyleSheet.create({
   },
   versionPill: {
     marginLeft: 'auto',
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.accentSoft,
+    borderWidth: 1,
+    borderColor: colors.accentMuted,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
   },
   versionPillText: {
     ...typography.micro,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     letterSpacing: 0.7,
   },
   heroCopy: {
-    gap: spacing.sm,
-    marginTop: spacing.xs,
+    gap: spacing.xs,
   },
   displayTitle: {
-    ...typography.display,
+    ...typography.h1,
+    fontSize: 27,
+    lineHeight: 33,
     color: colors.textPrimary,
   },
   leadSubtitle: {
-    ...typography.bodyLarge,
+    ...typography.body,
     color: colors.textSecondary,
+  },
+  miniPhotoStrip: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    height: 72,
+    width: '100%',
+  },
+  miniPhotoTile: {
+    flex: 1,
+    borderRadius: radius.md,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceMuted,
+  },
+  miniPhotoImg: {
+    width: '100%',
+    height: '100%',
   },
   transformCard: {
     backgroundColor: colors.surface,
@@ -1176,7 +1266,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
@@ -1190,7 +1280,7 @@ const styles = StyleSheet.create({
   },
   topPicksLabel: {
     ...typography.micro,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     letterSpacing: 0.8,
   },
   previewPickRow: {
@@ -1246,7 +1336,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     ...typography.micro,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     letterSpacing: 1,
   },
   h1Title: {
@@ -1643,21 +1733,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.accentSoft,
+    borderWidth: 1,
+    borderColor: colors.accentMuted,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.sm,
     paddingVertical: 5,
   },
   trialBadgeText: {
     ...typography.micro,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     letterSpacing: 0.8,
   },
   pricingCard: {
     backgroundColor: colors.surface,
     borderRadius: radius.xl,
     borderWidth: 1.5,
-    borderColor: colors.primary,
+    borderColor: colors.accent,
     padding: spacing.base,
     gap: spacing.md,
     ...shadows.elevated,
@@ -1687,7 +1779,7 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   saveBadge: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,

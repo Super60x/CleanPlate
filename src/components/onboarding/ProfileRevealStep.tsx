@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { getDishPhotoForMode } from '../../assets/media';
 import {
   colors,
   getSafetyPalette,
@@ -35,7 +36,11 @@ export function ProfileRevealStep({ draft }: ProfileRevealStepProps) {
   const safetyPalette = getSafetyPalette(activeSafety);
   const modeAccent = draft.primaryMode
     ? colors.modes[draft.primaryMode]
-    : colors.primary;
+    : colors.accent;
+  const dishPhoto = useMemo(
+    () => getDishPhotoForMode(draft.primaryMode ?? undefined),
+    [draft.primaryMode],
+  );
 
   const handleToggleHack = () => {
     if (!hackApplied) {
@@ -85,7 +90,10 @@ export function ProfileRevealStep({ draft }: ProfileRevealStepProps) {
 
       {/* Interactive 1-Tap Sample Dish Preview */}
       <View style={styles.sampleSectionHeader}>
-        <Text style={styles.sectionEyebrow}>LIVE MENU PREVIEW</Text>
+        <View style={styles.livePreviewPill}>
+          <View style={styles.livePreviewDot} />
+          <Text style={styles.sectionEyebrow}>LIVE MENU PREVIEW</Text>
+        </View>
         <Text style={styles.tapHint}>
           {hackApplied ? 'Waiter Hack applied' : 'Tap below to upgrade'}
         </Text>
@@ -97,14 +105,17 @@ export function ProfileRevealStep({ draft }: ProfileRevealStepProps) {
           hackApplied && styles.dishCardUpgraded,
         ]}
       >
-        <View style={styles.dishTopRow}>
-          <View style={styles.dishTitleWrap}>
-            <Text style={styles.dishName}>{sample.dishName}</Text>
-            <Text style={styles.dishSubtitle}>{sample.subtitle}</Text>
-          </View>
+        <View style={styles.dishPhotoWrap}>
+          <Image
+            source={dishPhoto}
+            style={styles.dishPhoto}
+            resizeMode="cover"
+            accessibilityIgnoresInvertColors
+          />
           <View
             style={[
               styles.scoreBadge,
+              styles.scoreBadgeOverlay,
               { backgroundColor: scorePalette.bg, borderColor: scorePalette.color },
             ]}
           >
@@ -117,92 +128,101 @@ export function ProfileRevealStep({ draft }: ProfileRevealStepProps) {
           </View>
         </View>
 
-        <View style={styles.metaRow}>
-          <View
-            style={[
-              styles.safetyPill,
-              {
-                backgroundColor: safetyPalette.bg,
-                borderColor: safetyPalette.border,
-              },
-            ]}
-          >
+        <View style={styles.dishBody}>
+          <View style={styles.dishTopRow}>
+            <View style={styles.dishTitleWrap}>
+              <Text style={styles.dishName}>{sample.dishName}</Text>
+              <Text style={styles.dishSubtitle}>{sample.subtitle}</Text>
+            </View>
+          </View>
+
+          <View style={styles.metaRow}>
             <View
-              style={[styles.safetyDot, { backgroundColor: safetyPalette.dot }]}
-            />
-            <Text style={[styles.safetyText, { color: safetyPalette.text }]}>
-              {activeSafety === 'safe'
-                ? 'Safe for You'
-                : activeSafety === 'avoid'
-                  ? 'Avoid As-Is'
-                  : 'Caution'}
-            </Text>
-          </View>
-
-          <Text style={styles.calorieText}>~{activeCalories} kcal</Text>
-
-          <View style={styles.sourcesWrap}>
-            {sample.sourceTags.slice(0, 2).map((tag) => (
-              <View key={tag} style={styles.sourceChip}>
-                <Text style={styles.sourceChipText}>{tag}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-
-        {!hackApplied ? (
-          <View style={styles.flagBox}>
-            <Ionicons
-              name="alert-circle-outline"
-              size={18}
-              color={safetyPalette.text}
-            />
-            <View style={styles.flagTextWrap}>
-              <Text style={[styles.flagReason, { color: safetyPalette.text }]}>
-                {sample.flaggedReason}
+              style={[
+                styles.safetyPill,
+                {
+                  backgroundColor: safetyPalette.bg,
+                  borderColor: safetyPalette.border,
+                },
+              ]}
+            >
+              <View
+                style={[styles.safetyDot, { backgroundColor: safetyPalette.dot }]}
+              />
+              <Text style={[styles.safetyText, { color: safetyPalette.text }]}>
+                {activeSafety === 'safe'
+                  ? 'Safe for You'
+                  : activeSafety === 'avoid'
+                    ? 'Avoid As-Is'
+                    : 'Caution'}
               </Text>
-              <Text style={styles.flagModeNote}>{sample.modeNote}</Text>
+            </View>
+
+            <Text style={styles.calorieText}>~{activeCalories} kcal</Text>
+
+            <View style={styles.sourcesWrap}>
+              {sample.sourceTags.slice(0, 2).map((tag) => (
+                <View key={tag} style={styles.sourceChip}>
+                  <Text style={styles.sourceChipText}>{tag}</Text>
+                </View>
+              ))}
             </View>
           </View>
-        ) : (
-          <View style={styles.hackBox}>
-            <View style={styles.hackHeader}>
-              <Ionicons name="sparkles" size={16} color={colors.primaryDark} />
-              <Text style={styles.hackLabel}>SAY THIS TO YOUR WAITER</Text>
-              <View style={styles.boostPill}>
-                <Text style={styles.boostPillText}>
-                  +{sample.afterScore - sample.beforeScore} pts
+
+          {!hackApplied ? (
+            <View style={styles.flagBox}>
+              <Ionicons
+                name="alert-circle-outline"
+                size={18}
+                color={safetyPalette.text}
+              />
+              <View style={styles.flagTextWrap}>
+                <Text style={[styles.flagReason, { color: safetyPalette.text }]}>
+                  {sample.flaggedReason}
                 </Text>
+                <Text style={styles.flagModeNote}>{sample.modeNote}</Text>
               </View>
             </View>
-            <Text style={styles.hackScript}>{sample.waiterHackUser}</Text>
-            <Text style={styles.hackTip}>{sample.waiterHackTip}</Text>
-          </View>
-        )}
+          ) : (
+            <View style={styles.hackBox}>
+              <View style={styles.hackHeader}>
+                <Ionicons name="sparkles" size={16} color={colors.primaryDark} />
+                <Text style={styles.hackLabel}>SAY THIS TO YOUR WAITER</Text>
+                <View style={styles.boostPill}>
+                  <Text style={styles.boostPillText}>
+                    +{sample.afterScore - sample.beforeScore} pts
+                  </Text>
+                </View>
+              </View>
+              <Text style={styles.hackScript}>{sample.waiterHackUser}</Text>
+              <Text style={styles.hackTip}>{sample.waiterHackTip}</Text>
+            </View>
+          )}
 
-        <Pressable
-          onPress={handleToggleHack}
-          style={({ pressed }) => [
-            styles.hackButton,
-            hackApplied && styles.hackButtonActive,
-            pressed && styles.hackButtonPressed,
-          ]}
-          accessibilityRole="button"
-        >
-          <Ionicons
-            name={hackApplied ? 'refresh-outline' : 'sparkles-outline'}
-            size={17}
-            color={hackApplied ? colors.primaryDark : colors.textOnPrimary}
-          />
-          <Text
-            style={[
-              styles.hackButtonText,
-              hackApplied && styles.hackButtonTextActive,
+          <Pressable
+            onPress={handleToggleHack}
+            style={({ pressed }) => [
+              styles.hackButton,
+              hackApplied && styles.hackButtonActive,
+              pressed && styles.hackButtonPressed,
             ]}
+            accessibilityRole="button"
           >
-            {hackApplied ? 'Compare Original Dish' : 'Make It Cleaner'}
-          </Text>
-        </Pressable>
+            <Ionicons
+              name={hackApplied ? 'refresh-outline' : 'sparkles-outline'}
+              size={17}
+              color={hackApplied ? colors.primaryDark : colors.textOnPrimary}
+            />
+            <Text
+              style={[
+                styles.hackButtonText,
+                hackApplied && styles.hackButtonTextActive,
+              ]}
+            >
+              {hackApplied ? 'Compare Original Dish' : 'Make It Cleaner'}
+            </Text>
+          </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -293,23 +313,54 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: spacing.xs,
   },
+  livePreviewPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: colors.accentSoft,
+    borderWidth: 1,
+    borderColor: colors.accentMuted,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 4,
+  },
+  livePreviewDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.accent,
+  },
   sectionEyebrow: {
     ...typography.micro,
-    color: colors.textMuted,
+    color: colors.accentDark,
     letterSpacing: 0.9,
   },
   tapHint: {
     ...typography.caption,
-    color: colors.primaryDark,
+    color: colors.accentDark,
+    fontWeight: '600',
   },
   dishCard: {
     backgroundColor: colors.surface,
     borderRadius: radius.xl,
     borderWidth: 1.5,
     borderColor: colors.border,
+    overflow: 'hidden',
+    ...shadows.elevated,
+  },
+  dishPhotoWrap: {
+    width: '100%',
+    height: 140,
+    backgroundColor: colors.surfaceMuted,
+    position: 'relative',
+  },
+  dishPhoto: {
+    width: '100%',
+    height: '100%',
+  },
+  dishBody: {
     padding: spacing.base,
     gap: spacing.md,
-    ...shadows.elevated,
   },
   dishCardUpgraded: {
     borderColor: colors.primary,
@@ -339,6 +390,12 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     paddingHorizontal: spacing.sm,
     paddingVertical: 6,
+  },
+  scoreBadgeOverlay: {
+    position: 'absolute',
+    top: spacing.md,
+    right: spacing.md,
+    ...shadows.card,
   },
   scoreNumber: {
     fontSize: 20,
@@ -453,7 +510,7 @@ const styles = StyleSheet.create({
     color: colors.primaryDark,
   },
   hackButton: {
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.accent,
     borderRadius: radius.pill,
     paddingVertical: 12,
     paddingHorizontal: spacing.base,

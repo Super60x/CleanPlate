@@ -16,6 +16,7 @@ import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { BodyProfile, ScanHistoryItem } from '../../shared/types';
+import { APP_IMAGES } from '../../src/assets/media';
 import { ModeStrip } from '../../src/components/ModeStrip';
 import { useProfile } from '../../src/contexts/ProfileContext';
 import { useSubscription } from '../../src/contexts/SubscriptionContext';
@@ -267,11 +268,16 @@ export default function ScanHubScreen() {
             accessibilityRole="button"
           >
             <Ionicons
-              name={isPremium || isTrialing ? 'sparkles' : 'leaf-outline'}
+              name={isPremium || isTrialing ? 'sparkles' : 'flame-outline'}
               size={13}
-              color={colors.primaryDark}
+              color={isPremium || isTrialing ? colors.primaryDark : colors.accentDark}
             />
-            <Text style={styles.planBadgeText}>
+            <Text
+              style={[
+                styles.planBadgeText,
+                !(isPremium || isTrialing) && styles.planBadgeTextWarm,
+              ]}
+            >
               {isTrialing
                 ? 'Premium Trial'
                 : isPremium
@@ -294,8 +300,27 @@ export default function ScanHubScreen() {
         <View style={styles.scanCard}>
           {selectedImages.length === 0 ? (
             <>
-              <View style={styles.scanIconMedallion}>
-                <Ionicons name="restaurant-outline" size={30} color={colors.primaryDark} />
+              <View style={styles.heroPhotoRow}>
+                <View style={styles.heroPhotoMain}>
+                  <Image
+                    source={APP_IMAGES.menuTable}
+                    style={styles.heroPhotoImg}
+                    resizeMode="cover"
+                    accessibilityIgnoresInvertColors
+                  />
+                  <View style={styles.heroPhotoBadge}>
+                    <View style={styles.heroPhotoBadgeDot} />
+                    <Text style={styles.heroPhotoBadgeText}>LIVE MENU AI</Text>
+                  </View>
+                </View>
+                <View style={styles.heroPhotoSide}>
+                  <Image
+                    source={APP_IMAGES.heroDiningWoman}
+                    style={styles.heroPhotoImg}
+                    resizeMode="cover"
+                    accessibilityIgnoresInvertColors
+                  />
+                </View>
               </View>
               <Text style={styles.scanTitle}>Scan Any Restaurant Menu</Text>
               <Text style={styles.scanSubtitle}>
@@ -326,7 +351,7 @@ export default function ScanHubScreen() {
                   accessibilityRole="button"
                   accessibilityLabel="Upload menu photos from library"
                 >
-                  <Ionicons name="images-outline" size={19} color={colors.primaryDark} />
+                  <Ionicons name="images-outline" size={19} color={colors.accentDark} />
                   <Text style={styles.secondaryButtonText}>Upload from Library</Text>
                 </Pressable>
               </View>
@@ -540,7 +565,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     ...typography.micro,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     letterSpacing: 1.1,
     marginBottom: 2,
   },
@@ -552,9 +577,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.accentMuted,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
@@ -568,25 +593,68 @@ const styles = StyleSheet.create({
     color: colors.primaryDark,
     fontWeight: '600',
   },
+  planBadgeTextWarm: {
+    color: colors.accentDark,
+  },
   scanCard: {
     backgroundColor: colors.surface,
     borderRadius: radius.xl,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: spacing.xl,
+    padding: spacing.lg,
     alignItems: 'center',
     gap: spacing.md,
     ...shadows.elevated,
   },
-  scanIconMedallion: {
-    width: 64,
-    height: 64,
-    borderRadius: radius.pill,
-    backgroundColor: colors.primarySoft,
+  heroPhotoRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    width: '100%',
+    height: 128,
+  },
+  heroPhotoMain: {
+    flex: 58,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
     borderWidth: 1,
-    borderColor: colors.primaryMuted,
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceMuted,
+    position: 'relative',
+  },
+  heroPhotoSide: {
+    flex: 42,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceMuted,
+  },
+  heroPhotoImg: {
+    width: '100%',
+    height: '100%',
+  },
+  heroPhotoBadge: {
+    position: 'absolute',
+    left: spacing.sm,
+    bottom: spacing.sm,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 5,
+    backgroundColor: 'rgba(30, 27, 24, 0.78)',
+    borderRadius: radius.pill,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  heroPhotoBadgeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.accent,
+  },
+  heroPhotoBadgeText: {
+    ...typography.micro,
+    color: colors.textOnPrimary,
+    letterSpacing: 0.6,
   },
   scanTitle: {
     ...typography.h2,
@@ -609,14 +677,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
     borderRadius: radius.lg,
     paddingVertical: 15,
     paddingHorizontal: spacing.lg,
     ...shadows.card,
   },
   primaryButtonPressed: {
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accentDark,
   },
   primaryButtonText: {
     ...typography.bodyLarge,
@@ -629,9 +697,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: colors.primaryMuted,
+    borderColor: colors.accentMuted,
     borderRadius: radius.lg,
     paddingVertical: 14,
     paddingHorizontal: spacing.lg,
@@ -641,7 +709,7 @@ const styles = StyleSheet.create({
   },
   secondaryButtonText: {
     ...typography.bodyLarge,
-    color: colors.primaryDark,
+    color: colors.accentDark,
     fontWeight: '600',
   },
   stagedContainer: {
