@@ -499,5 +499,11 @@ describe('CleanPlate 2.0 client services', () => {
     expect(loaded?.recentReactions?.[19].restaurantName).toBe('Bistro Test');
     expect(loaded?.recentReactions?.[19].id).toBeTruthy();
     expect(loaded?.recentReactions?.[19].createdAt).toBeTruthy();
+
+    const { deleteMealReaction } = await import('../src/services/storage');
+    const targetId = loaded!.recentReactions![0].id;
+    const afterDelete = await deleteMealReaction(targetId);
+    expect(afterDelete?.recentReactions).toHaveLength(19);
+    expect(afterDelete?.recentReactions?.some((r) => r.id === targetId)).toBe(false);
   });
 });

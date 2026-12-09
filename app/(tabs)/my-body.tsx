@@ -3,6 +3,7 @@ import {
   Alert,
   Linking,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -11,6 +12,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -76,11 +78,13 @@ function createEmptyTableDraft(): TableDraft {
 }
 
 export default function MyBodyScreen() {
+  const router = useRouter();
   const {
     primaryProfile,
     tableProfiles,
     saveProfile,
     updateTableProfiles,
+    completeOnboarding,
     clearAllData,
   } = useProfile();
   const {
@@ -270,8 +274,18 @@ export default function MyBodyScreen() {
     }
   };
 
+  const handleReplayOnboarding = async () => {
+    void Haptics.selectionAsync();
+    await completeOnboarding(false);
+    router.replace('/(onboarding)');
+  };
+
   const handleConfirmClearLocalData = () => {
     void Haptics.selectionAsync();
+    if (Platform.OS === 'web') {
+      void clearAllData();
+      return;
+    }
     Alert.alert(
       'Clear Local Data?',
       'This deletes your Body Profile, Table Mode profiles, and local scan history from this device and returns you to setup.',
@@ -310,6 +324,28 @@ export default function MyBodyScreen() {
             Changes apply immediately to your next menu scan.
           </Text>
         </View>
+
+        {/* Prominent Replay Onboarding Action */}
+        <Pressable
+          onPress={() => void handleReplayOnboarding()}
+          style={({ pressed }) => [
+            styles.replayRow,
+            pressed && styles.replayRowPressed,
+          ]}
+          accessibilityRole="button"
+          accessibilityLabel="Replay Onboarding"
+        >
+          <View style={styles.replayIconWrap}>
+            <Ionicons name="refresh-outline" size={20} color={colors.primaryDark} />
+          </View>
+          <View style={styles.replayTextWrap}>
+            <Text style={styles.replayTitle}>Replay Onboarding</Text>
+            <Text style={styles.replaySubtitle}>
+              Restart the guided body setup from Screen 1
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.primaryDark} />
+        </Pressable>
 
         {/* Body & Life Modes Card */}
         <View style={styles.card}>
@@ -1035,6 +1071,44 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     ...typography.bodySmall,
+    color: colors.textSecondary,
+  },
+  replayRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: colors.primaryMuted,
+    paddingHorizontal: spacing.base,
+    paddingVertical: 14,
+    ...shadows.card,
+  },
+  replayRowPressed: {
+    opacity: 0.88,
+  },
+  replayIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.primaryMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  replayTextWrap: {
+    flex: 1,
+    gap: 2,
+  },
+  replayTitle: {
+    ...typography.label,
+    fontSize: 15,
+    color: colors.primaryDark,
+  },
+  replaySubtitle: {
+    ...typography.caption,
     color: colors.textSecondary,
   },
   card: {

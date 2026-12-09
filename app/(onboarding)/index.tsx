@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import type {
   BodyMode,
   DietaryStyle,
@@ -44,7 +44,7 @@ type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
 
 export default function OnboardingScreen() {
   const router = useRouter();
-  const { saveProfile, completeOnboarding } = useProfile();
+  const { primaryProfile, saveProfile, completeOnboarding } = useProfile();
   const { presentPaywall } = useSubscription();
 
   const [step, setStep] = useState(0);
@@ -56,6 +56,18 @@ export default function OnboardingScreen() {
   const [sourcesVisible, setSourcesVisible] = useState(false);
   const [isFinishing, setIsFinishing] = useState(false);
   const [paywallError, setPaywallError] = useState<string | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      setStep(0);
+      setDraft(createInitialOnboardingDraft());
+      setShowSecondaryPicker(false);
+      setAvoidInput('');
+      setSourcesVisible(false);
+      setIsFinishing(false);
+      setPaywallError(null);
+    }, []),
+  );
 
   const trimmedName = draft.firstName.trim();
 
@@ -86,11 +98,14 @@ export default function OnboardingScreen() {
       primaryMode: draft.primaryMode ?? 'clean_fitness',
     };
     const profile = buildProfileFromDraft(safeDraft);
-    await saveProfile(profile);
+    const profileToSave = primaryProfile?.recentReactions?.length
+      ? { ...profile, recentReactions: primaryProfile.recentReactions }
+      : profile;
+    await saveProfile(profileToSave);
     await completeOnboarding(true);
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     router.replace('/(tabs)');
-  }, [draft, saveProfile, completeOnboarding, router]);
+  }, [draft, primaryProfile, saveProfile, completeOnboarding, router]);
 
   const finalizeOnboarding = useCallback(async () => {
     if (isFinishing) return;

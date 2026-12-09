@@ -92,6 +92,24 @@ export async function logMealReaction(
 }
 
 /**
+ * Removes a post-meal reaction by ID from the primary BodyProfile and persists to AsyncStorage.
+ */
+export async function deleteMealReaction(id: string): Promise<BodyProfile | null> {
+  const profile = await loadPrimaryProfile();
+  if (!profile) return null;
+
+  const existing = profile.recentReactions ?? [];
+  const updatedReactions = existing.filter((entry) => entry.id !== id);
+  const updatedProfile = validateBodyProfile({
+    ...profile,
+    recentReactions: updatedReactions,
+  });
+
+  await savePrimaryProfile(updatedProfile);
+  return updatedProfile;
+}
+
+/**
  * Loads saved Table Mode guest profiles, clamped to at most 3 profiles.
  */
 export async function loadTableProfiles(): Promise<BodyProfile[]> {

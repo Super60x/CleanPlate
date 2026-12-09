@@ -15,6 +15,7 @@ import type {
 } from '../../shared/types';
 import {
   clearAllLocalData,
+  deleteMealReaction as deleteMealReactionInStorage,
   deleteScanHistoryItem,
   isOnboardingCompleted,
   loadPrimaryProfile,
@@ -38,6 +39,7 @@ export interface ProfileContextValue {
   saveProfile: (profile: BodyProfile) => Promise<void>;
   updateTableProfiles: (profiles: BodyProfile[]) => Promise<BodyProfile[]>;
   logMealReaction: (reaction: Omit<MealReaction, 'id' | 'createdAt'>) => Promise<BodyProfile | null>;
+  deleteMealReaction: (id: string) => Promise<BodyProfile | null>;
   setFeelingToday: (feeling: FeelingToday | undefined) => void;
   toggleFeelingToday: (feeling: FeelingToday) => void;
   addScanToHistory: (item: ScanHistoryItem) => Promise<ScanHistoryItem[]>;
@@ -108,6 +110,14 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const deleteMealReaction = useCallback(async (id: string) => {
+    const updated = await deleteMealReactionInStorage(id);
+    if (updated) {
+      setPrimaryProfile(updated);
+    }
+    return updated;
+  }, []);
+
   const toggleFeelingToday = useCallback((feeling: FeelingToday) => {
     setFeelingToday((current) => (current === feeling ? undefined : feeling));
   }, []);
@@ -155,6 +165,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       saveProfile,
       updateTableProfiles,
       logMealReaction,
+      deleteMealReaction,
       setFeelingToday,
       toggleFeelingToday,
       addScanToHistory,
@@ -174,6 +185,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       saveProfile,
       updateTableProfiles,
       logMealReaction,
+      deleteMealReaction,
       toggleFeelingToday,
       addScanToHistory,
       renameScan,

@@ -39,6 +39,19 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="check-in"
+        options={{
+          title: 'Check-In',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? 'pulse' : 'pulse-outline'}
+              size={22}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="history"
         options={{
           title: 'History',
