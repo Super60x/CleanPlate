@@ -10,7 +10,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import type { DishScore, SafetyStatus } from '../shared/types';
+import type { DishScore, PostMealSymptom, SafetyStatus } from '../shared/types';
 import { SourcesModal } from '../src/components/SourcesModal';
 import { WaiterHackCard } from '../src/components/WaiterHackCard';
 import { useProfile } from '../src/contexts/ProfileContext';
@@ -30,6 +30,18 @@ const SAFETY_LABELS: Record<SafetyStatus, string> = {
   avoid: 'Best to Avoid',
 };
 
+const SYMPTOM_OPTIONS: {
+  id: PostMealSymptom;
+  label: string;
+  icon: keyof typeof Ionicons.glyphMap;
+}[] = [
+  { id: 'felt_great', label: 'Felt Great', icon: 'checkmark-circle-outline' },
+  { id: 'bloated', label: 'Bloated', icon: 'water-outline' },
+  { id: 'itchy', label: 'Itchy', icon: 'alert-circle-outline' },
+  { id: 'fatigue', label: 'Fatigue', icon: 'battery-half-outline' },
+  { id: 'nausea', label: 'Nausea', icon: 'medkit-outline' },
+];
+
 export default function DishDetailScreen() {
   const router = useRouter();
   const { scanId, dishId, dishJson, restaurantName, detectedLanguage } =
@@ -40,8 +52,10 @@ export default function DishDetailScreen() {
       restaurantName?: string;
       detectedLanguage?: string;
     }>();
-  const { scanHistory } = useProfile();
+  const { scanHistory, logMealReaction } = useProfile();
   const [sourcesVisible, setSourcesVisible] = useState(false);
+  const [loggedSymptom, setLoggedSymptom] = useState<PostMealSymptom | null>(null);
+  const [isSavingReaction, setIsSavingReaction] = useState(false);
 
   const dish = useMemo<DishScore | null>(() => {
     if (typeof dishJson === 'string' && dishJson.length > 0) {
@@ -288,6 +302,79 @@ export default function DishDetailScreen() {
             </View>
           </View>
         ) : null}
+
+        {/* Post-Meal Symptom Learning Card */}
+        <View style={styles.sectionCard}>
+          <View style={styles.sectionHeaderRow}>
+            <Ionicons
+              name="sparkles-outline"
+              size={18}
+              color={colors.primaryDark}
+            />
+            <Text style={styles.sectionTitle}>
+              How did you feel after eating this?
+            </Text>
+          </View>
+          <View style={styles.symptomChipRow}>
+            {SYMPTOM_OPTIONS.map((option) => {
+              const selected = loggedSymptom === option.id;
+              return (
+                <Pressable
+                  key={option.id}
+                  disabled={isSavingReaction}
+                  onPress={async () => {
+                    void Haptics.selectionAsync();
+                    setIsSavingReaction(true);
+                    try {
+                      await logMealReaction({
+                        dishName: dish.dishName,
+                        restaurantName: restaurantName?.trim() || 'Menu Scan',
+                        symptom: option.id,
+                      });
+                      setLoggedSymptom(option.id);
+                    } finally {
+                      setIsSavingReaction(false);
+                    }
+                  }}
+                  style={({ pressed }) => [
+                    styles.symptomChip,
+                    selected && styles.symptomChipActive,
+                    pressed && styles.symptomChipPressed,
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  accessibilityLabel={`Log post-meal symptom: ${option.label}`}
+                >
+                  <Ionicons
+                    name={option.icon}
+                    size={15}
+                    color={selected ? colors.textOnPrimary : colors.textSecondary}
+                  />
+                  <Text
+                    style={[
+                      styles.symptomChipText,
+                      selected && styles.symptomChipTextActive,
+                    ]}
+                  >
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          {loggedSymptom ? (
+            <View style={styles.reactionSavedBanner}>
+              <Ionicons
+                name="checkmark-circle"
+                size={16}
+                color={colors.primaryDark}
+              />
+              <Text style={styles.reactionSavedText}>
+                Saved — Clean Plate will learn from this for future menus
+              </Text>
+            </View>
+          ) : null}
+        </View>
 
         {/* Source Citations + Calm Guideline 1.4.1 Disclaimer Footer */}
         <View style={styles.disclaimerFooter}>
@@ -538,6 +625,54 @@ const styles = StyleSheet.create({
   bulletText: {
     ...typography.body,
     color: colors.textPrimary,
+    flex: 1,
+  },
+  symptomChipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+    marginTop: spacing.xs,
+  },
+  symptomChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: colors.background,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 8,
+  },
+  symptomChipActive: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  symptomChipPressed: {
+    opacity: 0.85,
+  },
+  symptomChipText: {
+    ...typography.caption,
+    color: colors.textSecondary,
+    fontWeight: '600',
+  },
+  symptomChipTextActive: {
+    color: colors.textOnPrimary,
+  },
+  reactionSavedBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    marginTop: spacing.xs,
+  },
+  reactionSavedText: {
+    ...typography.caption,
+    color: colors.primaryDark,
+    fontWeight: '600',
     flex: 1,
   },
   disclaimerFooter: {

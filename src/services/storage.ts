@@ -3,8 +3,11 @@ import {
   clampTableProfiles,
   validateBodyProfile,
   type BodyProfile,
+  type MealReaction,
   type ScanHistoryItem,
 } from '../../shared/types';
+
+export const MAX_RECENT_REACTIONS = 20;
 
 export const PRIMARY_PROFILE_KEY = 'cleanplate_primary_profile';
 export const TABLE_PROFILES_KEY = 'cleanplate_table_profiles';
@@ -57,6 +60,35 @@ export async function loadPrimaryProfile(): Promise<BodyProfile | null> {
 export async function savePrimaryProfile(profile: BodyProfile): Promise<void> {
   const validated = validateBodyProfile(profile);
   await writeJson(PRIMARY_PROFILE_KEY, validated);
+}
+
+/**
+ * Appends a post-meal reaction to the primary BodyProfile (keeping the most recent 20)
+ * and persists the updated profile to AsyncStorage.
+ */
+export async function logMealReaction(
+  reaction: Omit<MealReaction, 'id' | 'createdAt'>,
+): Promise<BodyProfile | null> {
+  const profile = await loadPrimaryProfile();
+  if (!profile) return null;
+
+  const entry: MealReaction = {
+    id: `reaction_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    dishName: reaction.dishName.trim(),
+    restaurantName: reaction.restaurantName.trim() || 'Menu Dish',
+    symptom: reaction.symptom,
+    createdAt: new Date().toISOString(),
+  };
+
+  const existing = profile.recentReactions ?? [];
+  const updatedReactions = [...existing, entry].slice(-MAX_RECENT_REACTIONS);
+  const updatedProfile = validateBodyProfile({
+    ...profile,
+    recentReactions: updatedReactions,
+  });
+
+  await savePrimaryProfile(updatedProfile);
+  return updatedProfile;
 }
 
 /**

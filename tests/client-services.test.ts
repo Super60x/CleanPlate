@@ -466,4 +466,38 @@ describe('CleanPlate 2.0 client services', () => {
       }),
     ).rejects.toThrow(/EXPO_PUBLIC_API_BASE_URL/);
   });
+
+  it('logMealReaction appends reactions to primaryProfile, caps at 20, and persists to AsyncStorage', async () => {
+    const { savePrimaryProfile, loadPrimaryProfile, logMealReaction } = await import(
+      '../src/services/storage'
+    );
+
+    expect(
+      await logMealReaction({
+        dishName: 'Orphan Dish',
+        restaurantName: 'No Profile',
+        symptom: 'bloated',
+      }),
+    ).toBeNull();
+
+    await savePrimaryProfile(makeProfile('me'));
+
+    for (let i = 1; i <= 22; i += 1) {
+      await logMealReaction({
+        dishName: `Dish ${i}`,
+        restaurantName: 'Bistro Test',
+        symptom: i % 2 === 0 ? 'itchy' : 'bloated',
+      });
+    }
+
+    const loaded = await loadPrimaryProfile();
+    expect(loaded).not.toBeNull();
+    expect(loaded?.recentReactions).toHaveLength(20);
+    expect(loaded?.recentReactions?.[0].dishName).toBe('Dish 3');
+    expect(loaded?.recentReactions?.[19].dishName).toBe('Dish 22');
+    expect(loaded?.recentReactions?.[19].symptom).toBe('itchy');
+    expect(loaded?.recentReactions?.[19].restaurantName).toBe('Bistro Test');
+    expect(loaded?.recentReactions?.[19].id).toBeTruthy();
+    expect(loaded?.recentReactions?.[19].createdAt).toBeTruthy();
+  });
 });

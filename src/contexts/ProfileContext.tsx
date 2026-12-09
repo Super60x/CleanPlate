@@ -7,7 +7,12 @@ import React, {
   useState,
   type ReactNode,
 } from 'react';
-import type { BodyProfile, FeelingToday, ScanHistoryItem } from '../../shared/types';
+import type {
+  BodyProfile,
+  FeelingToday,
+  MealReaction,
+  ScanHistoryItem,
+} from '../../shared/types';
 import {
   clearAllLocalData,
   deleteScanHistoryItem,
@@ -15,6 +20,7 @@ import {
   loadPrimaryProfile,
   loadScanHistory,
   loadTableProfiles,
+  logMealReaction as logMealReactionInStorage,
   renameScanHistoryItem,
   savePrimaryProfile,
   saveScanHistoryItem,
@@ -31,6 +37,7 @@ export interface ProfileContextValue {
   isLoading: boolean;
   saveProfile: (profile: BodyProfile) => Promise<void>;
   updateTableProfiles: (profiles: BodyProfile[]) => Promise<BodyProfile[]>;
+  logMealReaction: (reaction: Omit<MealReaction, 'id' | 'createdAt'>) => Promise<BodyProfile | null>;
   setFeelingToday: (feeling: FeelingToday | undefined) => void;
   toggleFeelingToday: (feeling: FeelingToday) => void;
   addScanToHistory: (item: ScanHistoryItem) => Promise<ScanHistoryItem[]>;
@@ -90,6 +97,17 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     return clamped;
   }, []);
 
+  const logMealReaction = useCallback(
+    async (reaction: Omit<MealReaction, 'id' | 'createdAt'>) => {
+      const updated = await logMealReactionInStorage(reaction);
+      if (updated) {
+        setPrimaryProfile(updated);
+      }
+      return updated;
+    },
+    [],
+  );
+
   const toggleFeelingToday = useCallback((feeling: FeelingToday) => {
     setFeelingToday((current) => (current === feeling ? undefined : feeling));
   }, []);
@@ -136,6 +154,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       isLoading,
       saveProfile,
       updateTableProfiles,
+      logMealReaction,
       setFeelingToday,
       toggleFeelingToday,
       addScanToHistory,
@@ -154,6 +173,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       isLoading,
       saveProfile,
       updateTableProfiles,
+      logMealReaction,
       toggleFeelingToday,
       addScanToHistory,
       renameScan,

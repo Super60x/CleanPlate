@@ -11,12 +11,31 @@ export type BodyMode = (typeof BODY_MODES)[number];
 
 export const FEELING_TODAY_OPTIONS = [
   'bloated',
+  'itchy',
   'low_energy',
   'post_workout',
   'light_appetite',
 ] as const;
 
 export type FeelingToday = (typeof FEELING_TODAY_OPTIONS)[number];
+
+export const POST_MEAL_SYMPTOMS = [
+  'bloated',
+  'itchy',
+  'fatigue',
+  'nausea',
+  'felt_great',
+] as const;
+
+export type PostMealSymptom = (typeof POST_MEAL_SYMPTOMS)[number];
+
+export interface MealReaction {
+  id: string;
+  dishName: string;
+  restaurantName: string;
+  symptom: PostMealSymptom;
+  createdAt: string;
+}
 
 export const SAFETY_STATUSES = ['safe', 'caution', 'avoid'] as const;
 
@@ -73,6 +92,7 @@ export interface BodyProfile {
   dietaryStyles: DietaryStyle[];
   avoidIngredients: string[];
   frustration?: OnboardingFrustration;
+  recentReactions?: MealReaction[];
 }
 
 export interface ExtractedDish {
@@ -148,6 +168,50 @@ function isPeriodSymptom(value: unknown): value is PeriodSymptom {
 
 function isFrustration(value: unknown): value is OnboardingFrustration {
   return typeof value === 'string' && (FRUSTRATIONS as readonly string[]).includes(value);
+}
+
+function isPostMealSymptom(value: unknown): value is PostMealSymptom {
+  return typeof value === 'string' && (POST_MEAL_SYMPTOMS as readonly string[]).includes(value);
+}
+
+function sanitizeMealReactions(value: unknown): MealReaction[] {
+  if (!Array.isArray(value)) {
+    throw new Error('Invalid BodyProfile: "recentReactions" must be an array.');
+  }
+  return value.map((entry, index) => {
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
+      throw new Error(`Invalid BodyProfile: "recentReactions[${index}]" must be an object.`);
+    }
+    const item = entry as Record<string, unknown>;
+    if (typeof item.id !== 'string' || item.id.trim().length === 0) {
+      throw new Error(`Invalid BodyProfile: "recentReactions[${index}].id" must be a non-empty string.`);
+    }
+    if (typeof item.dishName !== 'string' || item.dishName.trim().length === 0) {
+      throw new Error(`Invalid BodyProfile: "recentReactions[${index}].dishName" must be a non-empty string.`);
+    }
+    if (typeof item.restaurantName !== 'string' || item.restaurantName.trim().length === 0) {
+      throw new Error(
+        `Invalid BodyProfile: "recentReactions[${index}].restaurantName" must be a non-empty string.`,
+      );
+    }
+    if (!isPostMealSymptom(item.symptom)) {
+      throw new Error(
+        `Invalid BodyProfile: "recentReactions[${index}].symptom" (${String(item.symptom)}) must be one of ${POST_MEAL_SYMPTOMS.join(', ')}.`,
+      );
+    }
+    if (typeof item.createdAt !== 'string' || item.createdAt.trim().length === 0) {
+      throw new Error(
+        `Invalid BodyProfile: "recentReactions[${index}].createdAt" must be a non-empty string.`,
+      );
+    }
+    return {
+      id: item.id.trim(),
+      dishName: item.dishName.trim(),
+      restaurantName: item.restaurantName.trim(),
+      symptom: item.symptom,
+      createdAt: item.createdAt.trim(),
+    };
+  });
 }
 
 function sanitizeStringArray(value: unknown, fieldName: string): string[] {
@@ -279,6 +343,11 @@ export function validateBodyProfile(input: unknown): BodyProfile {
     frustration = raw.frustration;
   }
 
+  let recentReactions: MealReaction[] | undefined;
+  if (raw.recentReactions !== undefined) {
+    recentReactions = sanitizeMealReactions(raw.recentReactions);
+  }
+
   const profile: BodyProfile = {
     id,
     label,
@@ -295,6 +364,7 @@ export function validateBodyProfile(input: unknown): BodyProfile {
   if (periodSymptoms !== undefined) profile.periodSymptoms = periodSymptoms;
   if (raw.glp1Mode !== undefined) profile.glp1Mode = raw.glp1Mode;
   if (frustration !== undefined) profile.frustration = frustration;
+  if (recentReactions !== undefined) profile.recentReactions = recentReactions;
 
   return profile;
 }

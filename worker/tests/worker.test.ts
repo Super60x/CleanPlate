@@ -576,4 +576,59 @@ describe('CleanPlate Worker AI Proxy & Quota Engine', () => {
 
     expect(res.status).toBe(200);
   });
+
+  it('injects LEARNED POST-MEAL REACTIONS into Gemini prompt when recentReactions is provided', async () => {
+    const { env } = makeEnv();
+    let capturedGeminiBody: Record<string, unknown> | undefined;
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes('api.revenuecat.com')) {
+        return new Response(JSON.stringify({ active_entitlements: { items: [] } }), { status: 200 });
+      }
+      if (url.includes('generativelanguage.googleapis.com')) {
+        capturedGeminiBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        return makeGeminiSuccessPayload(makeSampleAnalysis());
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    });
+
+    const handler = createHandler({ fetchFn: fetchMock as unknown as typeof fetch });
+    const res = await handler.fetch(
+      makeRequest('/v1/analyze-menu', {
+        body: {
+          images: ['ZmFrZQ=='],
+          profile: makeProfile({
+            recentReactions: [
+              {
+                id: 'rx-1',
+                dishName: 'Garlic Cream Carbonara',
+                restaurantName: 'Osteria Luna',
+                symptom: 'bloated',
+                createdAt: '2026-12-08T19:30:00.000Z',
+              },
+              {
+                id: 'rx-2',
+                dishName: 'Spicy Peanut Noodles',
+                restaurantName: 'Wok House',
+                symptom: 'itchy',
+                createdAt: '2026-12-09T12:15:00.000Z',
+              },
+            ],
+          }),
+          deviceId: 'dev-learn',
+          rcAppUserId: '$RCAnonymousID:dev-learn',
+          targetLanguage: 'en',
+        },
+      }),
+      env,
+    );
+
+    expect(res.status).toBe(200);
+    const systemText = JSON.stringify(capturedGeminiBody?.systemInstruction ?? '');
+    expect(systemText).toContain('LEARNED POST-MEAL REACTIONS');
+    expect(systemText).toContain('Garlic Cream Carbonara (Osteria Luna): bloated');
+    expect(systemText).toContain('Spicy Peanut Noodles (Wok House): itchy');
+    expect(systemText).toContain('Matches past reaction');
+  });
 });

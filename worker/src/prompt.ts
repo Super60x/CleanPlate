@@ -120,6 +120,11 @@ function buildPeriodAndFeelingSection(profile: BodyProfile, feelingToday?: Feeli
     );
   }
 
+  if (feelingToday === 'itchy') {
+    lines.push(
+      '- Feeling Itchy: flag common histamine-rich or cross-reactive triggers (aged cheeses, fermented sauces, shellfish, cured meats, wine/vinegar, nuts) as "caution" and advise confirming ingredients.',
+    );
+  }
   if (feelingToday === 'post_workout') {
     lines.push('- Feeling Post-Workout: prioritize lean protein (>= 30g) and complex carbs for recovery.');
   }
@@ -128,6 +133,25 @@ function buildPeriodAndFeelingSection(profile: BodyProfile, feelingToday?: Feeli
   }
 
   return lines.join('\n');
+}
+
+function buildLearnedReactionsSection(profile: BodyProfile): string | null {
+  const reactions = profile.recentReactions;
+  if (!reactions || reactions.length === 0) {
+    return null;
+  }
+
+  const lines = reactions.map(
+    (reaction) =>
+      `- ${reaction.dishName} (${reaction.restaurantName}): ${reaction.symptom}`,
+  );
+
+  return [
+    'LEARNED POST-MEAL REACTIONS:',
+    ...lines,
+    '- Flag any menu dish sharing likely ingredients, sauces, or preparation triggers with past "bloated", "itchy", "fatigue", or "nausea" reactions (set safetyStatus="caution", or "avoid" for repeated/severe matches, and note "Matches past reaction" in modeInsights).',
+    '- Favor dishes similar to "felt_great" entries when safe under Tiers 1-4.',
+  ].join('\n');
 }
 
 function buildGlp1AndFitnessSection(profile: BodyProfile, feelingToday?: FeelingToday): string {
@@ -165,8 +189,9 @@ export function buildSystemPrompt(
 ): string {
   const activeModes = [profile.primaryMode, profile.secondaryMode].filter(Boolean).join(' + ');
   const userName = profile.firstName ?? profile.label;
+  const learnedReactionsSection = buildLearnedReactionsSection(profile);
 
-  return [
+  const sections = [
     'You are CleanPlate 2.0, a restaurant menu nutrition and ingredient-safety analyzer.',
     'COMPLIANCE RULE (Apple Guideline 1.4.1): Never claim dishes are "medically approved" or "FDA approved". Frame all guidance as informational, grounded in official public health guidelines (FDA, EU 1169/2011, NHS, CDC, ACOG, ADA, NIH), and remind diners to confirm ingredients with their server.',
     '',
@@ -194,6 +219,13 @@ export function buildSystemPrompt(
     buildPeriodAndFeelingSection(profile, feelingToday),
     '',
     buildGlp1AndFitnessSection(profile, feelingToday),
+  ];
+
+  if (learnedReactionsSection) {
+    sections.push('', learnedReactionsSection);
+  }
+
+  sections.push(
     '',
     'BILINGUAL WAITER HACK & LANGUAGE RULES:',
     `- Detect the menu language as an ISO 639-1 code in "detectedLanguage" (e.g. "en", "es", "fr", "it", "ja", "de").`,
@@ -207,7 +239,9 @@ export function buildSystemPrompt(
     '- Populate "topPicks" with up to 3 dish IDs strictly from "safe" dishes sorted by score descending.',
     '- Include relevant authority codes in "sourceCitations" (e.g. ["FDA", "EU 1169/2011", "NHS", "CDC", "ACOG", "ADA", "NIH"]) whenever a rule from that authority applies.',
     '- If the image(s) are blurry, blank, or not a food/drink menu, return empty arrays: rawDishes: [], dishes: [], topPicks: [].',
-  ].join('\n');
+  );
+
+  return sections.join('\n');
 }
 
 /**

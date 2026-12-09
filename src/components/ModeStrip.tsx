@@ -26,6 +26,7 @@ const FEELING_OPTIONS: {
   icon: keyof typeof Ionicons.glyphMap;
 }[] = [
   { id: 'bloated', label: 'Bloated', icon: 'water-outline' },
+  { id: 'itchy', label: 'Itchy', icon: 'alert-circle-outline' },
   { id: 'low_energy', label: 'Low Energy', icon: 'battery-half-outline' },
   { id: 'post_workout', label: 'Post-Workout', icon: 'barbell-outline' },
   { id: 'light_appetite', label: 'Light Appetite', icon: 'leaf-outline' },

@@ -25,6 +25,7 @@ describe('shared/types domain contract', () => {
     ]);
     expect(FEELING_TODAY_OPTIONS).toEqual([
       'bloated',
+      'itchy',
       'low_energy',
       'post_workout',
       'light_appetite',
@@ -58,6 +59,15 @@ describe('shared/types domain contract', () => {
       dietaryStyles: ['gluten_free', 'pescatarian'],
       avoidIngredients: [' msg ', '  '],
       frustration: 'ingredient_safety',
+      recentReactions: [
+        {
+          id: 'rx-1',
+          dishName: '  Creamy Pasta  ',
+          restaurantName: '  Trattoria Roma  ',
+          symptom: 'bloated',
+          createdAt: '2026-12-09T12:00:00.000Z',
+        },
+      ],
     });
 
     expect(profile).toEqual({
@@ -74,6 +84,15 @@ describe('shared/types domain contract', () => {
       dietaryStyles: ['gluten_free', 'pescatarian'],
       avoidIngredients: ['msg'],
       frustration: 'ingredient_safety',
+      recentReactions: [
+        {
+          id: 'rx-1',
+          dishName: 'Creamy Pasta',
+          restaurantName: 'Trattoria Roma',
+          symptom: 'bloated',
+          createdAt: '2026-12-09T12:00:00.000Z',
+        },
+      ],
     });
   });
 
