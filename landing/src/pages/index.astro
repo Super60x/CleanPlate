@@ -10,31 +10,37 @@ const appStoreUrl = "#waitlist";
 
 const foodShowcase = [
   {
+    image: "/images/food-burger.jpg",
+    alt: "Double cheeseburger, french fries, and creamy dipping sauce",
+    mode: "Weight Loss · GLP-1",
+    verdict: "avoid",
+    score: "2.4",
+    dish: "Double Cheeseburger & Fries",
+    macros: "1,140 kcal · 54g fat · 1,680 mg sodium",
+    note: "Deep-fried sides & heavy cheese load trigger GLP-1 nausea and calorie overload.",
+    swap: "Swap: Single grilled chicken burger, no mayo, side salad → 7.8/10",
+  },
+  {
+    image: "/images/food-rice-bowl.jpg",
+    alt: "Asian grilled chicken and steamed white jasmine rice bowl with edamame and avocado",
+    mode: "Blood Sugar · PCOS",
+    verdict: "caution",
+    score: "6.2",
+    dish: "Sesame Chicken & White Rice Bowl",
+    macros: "690 kcal · 36g P · 78g refined carbs",
+    note: "Sweet glaze over white jasmine rice causes a sharp post-meal glucose spike.",
+    swap: "Swap: Glaze on the side, half rice, extra edamame & avocado → 8.9/10",
+  },
+  {
     image: "/images/food-salmon.jpg",
     alt: "Herb-roasted wild salmon with warm quinoa and charred broccolini",
     mode: "Pregnancy Safe",
+    verdict: "safe",
     score: "9.4",
     dish: "Herb-Roasted Salmon & Quinoa",
     macros: "430 kcal · 40g P · Low-mercury",
     note: "Fully cooked omega-3s, iron & folate — zero raw-egg or soft-cheese risk.",
-  },
-  {
-    image: "/images/food-bowl.jpg",
-    alt: "Warm Mediterranean lentil, spinach, and grilled chicken bowl",
-    mode: "Period & Cycle",
-    score: "9.2",
-    dish: "Warm Lentil, Spinach & Chicken Bowl",
-    macros: "490 kcal · 44g P · High iron",
-    note: "Magnesium & iron-rich recovery meal with low sodium to ease bloating.",
-  },
-  {
-    image: "/images/food-seabass.jpg",
-    alt: "Grilled Mediterranean sea bass with sautéed spinach and blistered tomatoes",
-    mode: "Weight Loss · GLP-1",
-    score: "9.5",
-    dish: "Grilled Branzino & Garlic Spinach",
-    macros: "380 kcal · 41g P · Light oil",
-    note: "High-protein, gentle portion. Waiter swap: ask for olive oil instead of butter.",
+    swap: "Order as-is · Safe across all trimesters",
   },
 ];
 
@@ -83,39 +89,41 @@ const bodyModes = [
     num: "03",
     id: "glp1",
     title: "Weight Loss & GLP-1",
-    summary: "Prioritizes protein-first, lighter, easy-to-digest portions while spotting hidden butter, cream sauces, and deep-fried triggers.",
+    summary: "Prioritizes protein-first, lighter, easy-to-digest portions while putting a big red Avoid flag on greasy fast-food combos and heavy cream sauces.",
     authority: "Clinical GLP-1 Guidance",
-    image: "/images/food-seabass.jpg",
+    image: "/images/food-burger.jpg",
+    verdict: "avoid",
     topPick: {
-      name: "Grilled Sea Bass & Steamed Greens",
-      score: "9.5",
-      macros: "380 kcal · 41g P · Light Prep",
-      note: "High lean protein in a lighter portion gentle on smaller appetites.",
+      name: "Double Cheeseburger & Fries",
+      score: "2.4",
+      macros: "1,140 kcal · 54g Fat · Heavy Oil",
+      note: "Flagged Avoid: deep-fried sides & melted cheese trigger GLP-1 nausea.",
     },
     flagged: {
-      name: "Truffle Cream Fettuccine",
-      status: "Caution",
-      reason: "Heavy cream and oil load can trigger nausea and calorie overload.",
-      swap: "Order half-portion tomato pomodoro with grilled shrimp.",
+      name: "Better Choice on Menu",
+      status: "Safe",
+      reason: "Grilled Chicken Wrap (no mayo) + Side Salad scores 8.6 / 10.",
+      swap: "Order grilled protein, skip fries & creamy sauces.",
     },
   },
   {
     num: "04",
     id: "pcos",
     title: "Blood Sugar & PCOS",
-    summary: "Favors low-glycemic pairings of protein, fiber, and healthy fats while flagging sugary glazes and refined starch spikes.",
+    summary: "Favors low-glycemic pairings of protein, fiber, and healthy fats while flagging sugary glazes and large white-rice portions.",
     authority: "ADA · Glycemic Principles",
-    image: "/images/food-bowl.jpg",
+    image: "/images/food-rice-bowl.jpg",
+    verdict: "caution",
     topPick: {
-      name: "Mediterranean Lentil & Chicken Plate",
-      score: "9.1",
-      macros: "460 kcal · 42g P · 11g Fiber",
-      note: "Slow-release fiber and lean protein keep post-meal glucose steady.",
+      name: "Sesame Chicken & White Rice Bowl",
+      score: "6.2",
+      macros: "690 kcal · 36g P · 78g Carbs",
+      note: "Caution: white rice + sweet glaze spikes blood sugar without a swap.",
     },
     flagged: {
-      name: "Honey-Glazed Teriyaki Bowl",
+      name: "1-Tap Waiter Upgrade",
       status: "Caution",
-      reason: "Sweet glaze over white rice causes a rapid glycemic spike.",
+      reason: "Glaze on side + half rice + extra edamame jumps score to 8.9 / 10.",
       swap: "Ask for glaze on the side and double greens for half the rice.",
     },
   },
@@ -402,8 +410,14 @@ const faqs = [
                       alt="Recommended dish"
                       class="w-full h-full object-cover"
                     />
-                    <div class="absolute bottom-1.5 left-1.5 bg-paper/92 backdrop-blur-sm px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold text-accent">
-                      #1 Top Pick
+                    <!-- Big unmistakable Verdict Stamp Overlay (Avoid X / Caution ! / Safe ✓) -->
+                    <div id="hero-p2-overlay" class="hidden absolute inset-0 bg-black/35 flex items-center justify-center">
+                      <span id="hero-p2-stamp" class="inline-flex items-center gap-1.5 bg-danger text-white text-[11px] lg:text-[13px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-[4px] shadow-lg border border-white/40">
+                        ✕ AVOID
+                      </span>
+                    </div>
+                    <div id="hero-p2-tag" class="absolute bottom-1.5 left-1.5 bg-paper/92 backdrop-blur-sm px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold text-accent">
+                      ✓ #1 Top Pick
                     </div>
                   </div>
 
@@ -477,26 +491,50 @@ const faqs = [
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {foodShowcase.map((item) => (
-          <article class="group bg-paper border border-hairline rounded-[6px] overflow-hidden flex flex-col">
+          <article class={`group bg-paper border rounded-[6px] overflow-hidden flex flex-col ${item.verdict === "avoid" ? "border-danger/45" : item.verdict === "caution" ? "border-warn/40" : "border-hairline"}`}>
             <div class="relative h-[230px] overflow-hidden">
               <img
                 src={item.image}
                 alt={item.alt}
-                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                class={`w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ${item.verdict === "avoid" ? "brightness-[0.82]" : ""}`}
               />
+              {item.verdict === "avoid" && (
+                <div class="absolute inset-0 bg-danger/20 flex items-center justify-center pointer-events-none">
+                  <div class="flex items-center gap-2 bg-danger text-white px-4 py-2 rounded-[4px] shadow-xl border-2 border-white/80">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" /></svg>
+                    <span class="text-[14px] font-bold uppercase tracking-wider">Avoid</span>
+                  </div>
+                </div>
+              )}
+              {item.verdict === "caution" && (
+                <div class="absolute inset-0 bg-black/15 flex items-center justify-center pointer-events-none">
+                  <div class="flex items-center gap-2 bg-[#B45309] text-white px-4 py-2 rounded-[4px] shadow-xl border-2 border-white/80">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
+                    <span class="text-[13.5px] font-bold uppercase tracking-wider">Caution</span>
+                  </div>
+                </div>
+              )}
+              {item.verdict === "safe" && (
+                <div class="absolute top-3 right-3 bg-accent text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[3px] shadow-sm">
+                  ✓ Safe Pick
+                </div>
+              )}
               <div class="absolute top-3 left-3 bg-paper/94 backdrop-blur-sm text-ink text-[11px] font-semibold px-2.5 py-1 rounded-[3px]">
                 {item.mode}
               </div>
-              <div class="absolute bottom-3 right-3 bg-ink text-white font-serif-editorial text-2xl leading-none px-3 py-1.5 rounded-[3px]">
-                {item.score}<span class="text-[12px] font-sans text-white/70">/10</span>
+              <div class={`absolute bottom-3 right-3 text-white font-serif-editorial text-2xl leading-none px-3 py-1.5 rounded-[3px] ${item.verdict === "avoid" ? "bg-danger" : item.verdict === "caution" ? "bg-[#B45309]" : "bg-ink"}`}>
+                {item.score}<span class="text-[12px] font-sans text-white/75">/10</span>
               </div>
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="text-[16px] font-semibold text-ink">{item.dish}</h3>
-                <p class="text-[12px] font-mono text-accent mt-1">{item.macros}</p>
+                <p class={`text-[12px] font-mono mt-1 ${item.verdict === "avoid" ? "text-danger" : item.verdict === "caution" ? "text-warn" : "text-accent"}`}>{item.macros}</p>
                 <p class="text-[13.5px] text-ink-muted mt-2.5 leading-relaxed">{item.note}</p>
               </div>
+              <p class="mt-4 pt-3 border-t border-hairline text-[12.5px] text-ink font-medium">
+                {item.swap}
+              </p>
             </div>
           </article>
         ))}
@@ -839,49 +877,55 @@ const faqs = [
     });
     document.querySelectorAll('.mobile-link').forEach((l) => l.addEventListener('click', closeMenu));
 
-    // 2. Live Looping Hero Dual-Phone Animation
+    // 2. Live Looping Hero Dual-Phone Animation (Safe + Avoid X + Caution !)
     const heroStates = [
       {
-        mode: 'Pregnancy Safe',
+        mode: 'Weight Loss · GLP-1',
         feel: 'Feeling: Bloated',
-        status: 'Scanning Osteria del Sole…',
-        sub: 'Reading 18 dishes · Checking FDA & NHS rules',
-        bar: '42%',
+        status: 'Flagged Avoid · Burger Spot',
+        sub: '1,140 kcal · Deep-fried & heavy sauce detected',
+        bar: '100%',
+        img: '/images/food-burger.jpg',
+        verdict: 'avoid',
+        badge: '2.4 / 10',
+        tag: '✕ Avoid for GLP-1',
+        dish: 'Double Cheeseburger & Fries',
+        macros: '1,140 kcal · 54g fat · High sodium',
+        flagDish: 'Better Pick on Menu',
+        flagReason: 'Grilled Chicken Wrap (no mayo) scores 8.6 / 10.',
+        swap: '"Single grilled chicken sandwich, no mayo, side salad."',
+      },
+      {
+        mode: 'Blood Sugar · PCOS',
+        feel: 'Feeling: Low Energy',
+        status: 'Caution · Asian Rice Cafe',
+        sub: 'White rice + sweet glaze spikes glucose',
+        bar: '72%',
+        img: '/images/food-rice-bowl.jpg',
+        verdict: 'caution',
+        badge: '6.2 / 10',
+        tag: '⚠ Caution · Needs Swap',
+        dish: 'Sesame Chicken & White Rice Bowl',
+        macros: '690 kcal · 36g P · 78g refined carbs',
+        flagDish: '1-Tap Upgrade → 8.9',
+        flagReason: 'Half rice + double edamame keeps glucose steady.',
+        swap: '"Sauce on the side, half rice, extra edamame & greens."',
+      },
+      {
+        mode: 'Pregnancy Safe',
+        feel: 'Feeling: Light Appetite',
+        status: 'Top Pick Verified · 3.6 sec',
+        sub: 'Low-mercury & pasteurized · FDA & NHS checked',
+        bar: '100%',
         img: '/images/food-salmon.jpg',
+        verdict: 'safe',
         badge: '9.4 / 10',
+        tag: '✓ #1 Safe Pick',
         dish: 'Herb-Roasted Salmon & Quinoa',
         macros: '430 kcal · 40g protein · Low-mercury',
         flagDish: 'Classic Caesar Salad',
         flagReason: 'Raw egg dressing flagged in Pregnancy Safe.',
         swap: '"Dressing on the side with lemon & olive oil instead."',
-      },
-      {
-        mode: 'Period & Cycle',
-        feel: 'Feeling: Low Energy',
-        status: 'Adapting for Iron & Low Bloat…',
-        sub: 'Boosting iron & magnesium · Capping sodium',
-        bar: '76%',
-        img: '/images/food-bowl.jpg',
-        badge: '9.2 / 10',
-        dish: 'Warm Lentil, Spinach & Chicken Bowl',
-        macros: '490 kcal · 44g protein · High iron',
-        flagDish: 'Crispy Soy-Glazed Ramen',
-        flagReason: '1,850 mg sodium broth flagged for bloating.',
-        swap: '"Half broth, extra spinach, and soft-boiled egg please."',
-      },
-      {
-        mode: 'Weight Loss · GLP-1',
-        feel: 'Feeling: Light Appetite',
-        status: 'Top 3 Picks Ready · 3.8 sec',
-        sub: 'Protein-first, lighter prep, waiter swaps ready',
-        bar: '100%',
-        img: '/images/food-seabass.jpg',
-        badge: '9.5 / 10',
-        dish: 'Grilled Branzino & Garlic Spinach',
-        macros: '380 kcal · 41g protein · Light olive oil',
-        flagDish: 'Truffle Cream Fettuccine',
-        flagReason: 'Heavy cream sauce flagged for GLP-1 nausea.',
-        swap: '"Grilled with olive oil instead of butter, side of greens."',
       },
     ];
 
@@ -899,6 +943,7 @@ const faqs = [
       setText('hero-p1-status', s.status);
       setText('hero-p1-sub', s.sub);
       setText('hero-p2-badge', s.badge);
+      setText('hero-p2-tag', s.tag);
       setText('hero-p2-dish', s.dish);
       setText('hero-p2-macros', s.macros);
       setText('hero-p2-flag-dish', s.flagDish);
@@ -909,17 +954,51 @@ const faqs = [
       const img = document.getElementById('hero-p2-img') as HTMLImageElement | null;
       if (img) img.src = s.img;
 
+      const overlay = document.getElementById('hero-p2-overlay');
+      const stamp = document.getElementById('hero-p2-stamp');
+      const badge = document.getElementById('hero-p2-badge');
+      const tag = document.getElementById('hero-p2-tag');
+
+      if (overlay && stamp) {
+        if (s.verdict === 'avoid') {
+          overlay.classList.remove('hidden');
+          stamp.textContent = '✕ AVOID';
+          stamp.className = 'inline-flex items-center gap-1.5 bg-danger text-white text-[11px] lg:text-[13px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-[4px] shadow-lg border border-white/50';
+        } else if (s.verdict === 'caution') {
+          overlay.classList.remove('hidden');
+          stamp.textContent = '⚠ CAUTION';
+          stamp.className = 'inline-flex items-center gap-1.5 bg-[#B45309] text-white text-[11px] lg:text-[13px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-[4px] shadow-lg border border-white/50';
+        } else {
+          overlay.classList.add('hidden');
+        }
+      }
+      if (badge) {
+        badge.className = s.verdict === 'avoid'
+          ? 'text-[9px] lg:text-[10px] font-semibold text-danger bg-danger-tint px-1.5 py-0.5 rounded-[3px] flex-shrink-0'
+          : s.verdict === 'caution'
+            ? 'text-[9px] lg:text-[10px] font-semibold text-warn bg-warn-tint px-1.5 py-0.5 rounded-[3px] flex-shrink-0'
+            : 'text-[9px] lg:text-[10px] font-semibold text-accent bg-accent-tint px-1.5 py-0.5 rounded-[3px] flex-shrink-0';
+      }
+      if (tag) {
+        tag.className = s.verdict === 'avoid'
+          ? 'absolute bottom-1.5 left-1.5 bg-danger text-white px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold'
+          : s.verdict === 'caution'
+            ? 'absolute bottom-1.5 left-1.5 bg-[#B45309] text-white px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold'
+            : 'absolute bottom-1.5 left-1.5 bg-paper/92 backdrop-blur-sm px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold text-accent';
+      }
+
       stepBtns.forEach((btn) => {
         const active = Number(btn.dataset.heroStep) === idx;
         btn.className = active
-          ? 'hero-step-btn text-left p-2.5 border border-ink bg-surface rounded-[4px] cursor-pointer transition-all'
-          : 'hero-step-btn text-left p-2.5 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all';
+          ? 'hero-step-btn text-left px-3 py-2 border border-ink bg-surface rounded-[4px] cursor-pointer transition-all'
+          : 'hero-step-btn text-left px-3 py-2 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all';
       });
     };
 
     stepBtns.forEach((btn) => {
       btn.addEventListener('click', () => applyHeroStep(Number(btn.dataset.heroStep || 0)));
     });
+    applyHeroStep(0);
     setInterval(() => applyHeroStep((heroIdx + 1) % heroStates.length), 4200);
 
     // 3. Interactive 6 Body & Life Modes Phone Stage
