@@ -25,7 +25,7 @@
   --color-border: #E3E1D8;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+/* Fonts loaded via <link> in index.astro */
 
 html {
   scroll-behavior: smooth;
