@@ -37,6 +37,7 @@ module.exports = {
         {
           photosPermission: "Allow Clean Plate to access your photos to scan restaurant menus.",
           cameraPermission: "Allow Clean Plate to take photos of restaurant menus.",
+          microphonePermission: false,
         },
       ],
     ],
