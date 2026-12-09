@@ -1,45 +1,113 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #16A34A;
-  --color-primary-dark: #15803D;
-  --color-primary-light: #F0FDF4;
-  --color-hero-bg: #FAFAFA;
-  --color-text-main: #111827;
-  --color-text-secondary: #6B7280;
-  --color-text-light: #9CA3AF;
-  --color-border: #F3F4F6;
+  --color-paper: #F8F7F3;
   --color-surface: #FFFFFF;
-  --color-score-green: #16A34A;
-  --color-score-yellow: #F59E0B;
-  --color-score-red: #EF4444;
+  --color-ink: #141C16;
+  --color-ink-muted: #555E57;
+  --color-ink-faint: #848D86;
+  --color-hairline: #E3E1D8;
+  --color-accent: #1E7A4A;
+  --color-accent-dark: #165D38;
+  --color-accent-tint: #EFF5F1;
+  --color-warn: #8A4B08;
+  --color-warn-tint: #FBF5EE;
+  --color-danger: #9B2C2C;
+  --color-danger-tint: #FDF2F2;
+  /* Legacy aliases for privacy/terms/support subpages */
+  --color-primary: #1E7A4A;
+  --color-primary-dark: #165D38;
+  --color-primary-light: #EFF5F1;
+  --color-hero-bg: #F8F7F3;
+  --color-text-main: #141C16;
+  --color-text-secondary: #555E57;
+  --color-text-light: #848D86;
+  --color-border: #E3E1D8;
 }
 
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/poppins/v22/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/poppins/v22/pxiByp8kv8JHgFVrLDz8Z1xlFd2JQEk.woff2') format('woff2');
-}
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: var(--color-text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', system-ui, sans-serif;
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+/* Subtle editorial scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mode illustration stroke draw animation */
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-enter {
+  animation: stageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.illust-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  animation: drawLine 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mobile drawer animation */
+.mobile-drawer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.mobile-drawer.open {
+  max-height: 420px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .stage-enter,
+  .illust-path {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
