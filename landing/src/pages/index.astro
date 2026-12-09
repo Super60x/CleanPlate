@@ -294,173 +294,166 @@ const faqs = [
     </div>
   </header>
 
-  <!-- HERO WITH DUAL ANIMATED IPHONE MOCKUPS -->
-  <section class="pt-26 pb-16 sm:pt-32 sm:pb-24 border-b border-hairline overflow-hidden">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <!-- Left Copy -->
-      <div class="lg:col-span-5">
-        <p class="text-[12px] uppercase tracking-[0.16em] text-accent font-semibold mb-4">
+  <!-- HERO WITH DUAL ANIMATED IPHONE MOCKUPS ABOVE THE FOLD -->
+  <section class="pt-20 pb-12 sm:pt-24 sm:pb-16 border-b border-hairline overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 items-center">
+      <!-- Left Copy (compact so phones sit high above the fold) -->
+      <div class="md:col-span-5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-3">
           Restaurant Menu Scanner
         </p>
 
-        <h1 class="font-serif-editorial text-[2.85rem] sm:text-[3.85rem] leading-[1.03] tracking-[-0.015em] text-ink">
+        <h1 class="font-serif-editorial text-[2.45rem] sm:text-[2.95rem] lg:text-[3.75rem] leading-[1.03] tracking-[-0.015em] text-ink">
           Eat out without guessing — <em class="italic text-accent">tailored to your body today.</em>
         </h1>
 
-        <p class="mt-5 text-[16px] text-ink-muted leading-[1.65]">
-          Point your camera at any restaurant menu, tap how you feel today, and get instant Top 3 Picks, safety flags, and waiter swaps in seconds.
+        <p class="mt-4 text-[15px] lg:text-[16px] text-ink-muted leading-[1.6]">
+          Snap any restaurant menu, tap how you feel today, and see your Top 3 Picks, safety flags, and waiter swaps in seconds.
         </p>
 
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href={appStoreUrl} class="inline-flex items-center justify-center bg-ink hover:bg-accent text-white text-[14px] font-medium px-6 py-3.5 rounded-[4px] transition-colors">
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href={appStoreUrl} class="inline-flex items-center justify-center bg-ink hover:bg-accent text-white text-[13.5px] font-medium px-5 py-3 rounded-[4px] transition-colors">
             Download for iOS
           </a>
-          <a href="#modes" class="inline-flex items-center justify-center border border-ink/25 hover:border-ink text-ink text-[14px] font-medium px-5 py-3.5 rounded-[4px] transition-colors">
+          <a href="#modes" class="inline-flex items-center justify-center border border-ink/25 hover:border-ink text-ink text-[13.5px] font-medium px-4 py-3 rounded-[4px] transition-colors">
             Try Live Demo
           </a>
         </div>
 
-        <!-- Live animation step indicator -->
-        <div class="mt-8 pt-6 border-t border-hairline">
-          <p class="text-[11px] uppercase tracking-[0.14em] text-ink-faint mb-3">Live App Preview</p>
-          <div class="grid grid-cols-3 gap-2 text-[12px]">
-            <button type="button" data-hero-step="0" class="hero-step-btn text-left p-2.5 border border-ink bg-surface rounded-[4px] cursor-pointer transition-all">
-              <span class="block font-mono text-[10px] text-accent">01</span>
-              <span class="font-semibold text-ink">Scan Menu</span>
-            </button>
-            <button type="button" data-hero-step="1" class="hero-step-btn text-left p-2.5 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all">
-              <span class="block font-mono text-[10px] text-ink-faint">02</span>
-              <span class="font-medium text-ink-muted">How You Feel</span>
-            </button>
-            <button type="button" data-hero-step="2" class="hero-step-btn text-left p-2.5 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all">
-              <span class="block font-mono text-[10px] text-ink-faint">03</span>
-              <span class="font-medium text-ink-muted">Top 3 Picks</span>
-            </button>
-          </div>
-        </div>
+        <p class="mt-4 text-[12px] text-ink-faint">
+          1 free scan first · No signup wall · 7-day free trial
+        </p>
       </div>
 
-      <!-- Right: Dual Animated iPhone Mockups Side-by-Side -->
-      <div class="lg:col-span-7 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-4 lg:justify-end">
+      <!-- Right: Dual Animated iPhone Mockups Side-by-Side RIGHT AT THE TOP -->
+      <div class="md:col-span-7 flex flex-col items-center md:items-end">
+        <div class="flex items-start justify-center gap-3 sm:gap-4">
 
-        <!-- PHONE 1: Live Camera Scan + How You Feel Check-In -->
-        <div class="phone-frame w-[258px] sm:w-[264px] flex-shrink-0 transition-transform duration-500" id="hero-phone-1">
-          <div class="phone-screen h-[505px] flex flex-col bg-[#111512] text-white">
-            <!-- Status bar -->
-            <div class="px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-medium text-white/90 z-10">
-              <span>9:41</span>
-              <div class="phone-island"></div>
-              <span>5G</span>
-            </div>
-
-            <!-- Live Camera Viewfinder with Real Bistro Menu Photo + Scan Beam -->
-            <div class="relative flex-1 overflow-hidden">
-              <img
-                src="/images/menu-table.jpg"
-                alt="Restaurant menu being scanned by Clean Plate"
-                class="w-full h-full object-cover opacity-90"
-              />
-              <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/80"></div>
-
-              <!-- Viewfinder corner brackets -->
-              <div class="absolute inset-x-5 top-12 bottom-28 border border-white/35 rounded-[4px] pointer-events-none">
-                <div class="scan-beam"></div>
+          <!-- PHONE 1: Live Camera Scan + How You Feel Check-In -->
+          <div class="phone-frame w-[172px] sm:w-[205px] lg:w-[248px] flex-shrink-0 transition-transform duration-500 !p-[7px] lg:!p-[10px] !rounded-[30px] lg:!rounded-[40px]" id="hero-phone-1">
+            <div class="phone-screen h-[345px] sm:h-[405px] lg:h-[475px] flex flex-col bg-[#111512] text-white !rounded-[24px] lg:!rounded-[31px]">
+              <div class="px-3.5 lg:px-5 pt-2 pb-1 flex items-center justify-between text-[9px] lg:text-[11px] font-medium text-white/90 z-10">
+                <span>9:41</span>
+                <div class="phone-island !w-12 !h-3 lg:!w-[74px] lg:!h-[18px]"></div>
+                <span>5G</span>
               </div>
 
-              <!-- Active Mode & Feeling Overlay inside Phone 1 -->
-              <div class="absolute top-3 inset-x-3.5 flex flex-wrap gap-1.5 z-10">
-                <span id="hero-p1-mode" class="text-[11px] font-semibold bg-surface text-ink px-2.5 py-1 rounded-[3px] shadow-sm transition-all">
-                  Pregnancy Safe
-                </span>
-                <span id="hero-p1-feel" class="text-[11px] font-medium bg-black/65 backdrop-blur-sm text-white border border-white/25 px-2.5 py-1 rounded-[3px] transition-all">
-                  Feeling: Bloated
-                </span>
-              </div>
+              <div class="relative flex-1 overflow-hidden">
+                <img
+                  src="/images/menu-table.jpg"
+                  alt="Restaurant menu being scanned by Clean Plate"
+                  class="w-full h-full object-cover opacity-90"
+                />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/85"></div>
 
-              <!-- Bottom Interactive Tray inside Phone 1 -->
-              <div class="absolute bottom-3 inset-x-3.5 bg-paper/95 backdrop-blur-md text-ink rounded-[6px] p-3 z-10">
-                <p id="hero-p1-status" class="text-[11px] font-semibold text-accent uppercase tracking-wider">
-                  Scanning Osteria del Sole…
-                </p>
-                <p id="hero-p1-sub" class="text-[12px] text-ink-muted mt-0.5 leading-snug">
-                  Reading 18 dishes · Checking FDA &amp; NHS rules
-                </p>
-                <div class="mt-2 h-1 w-full bg-hairline rounded-full overflow-hidden">
-                  <div id="hero-p1-bar" class="h-full bg-accent transition-all duration-700" style="width: 38%;"></div>
+                <div class="absolute inset-x-3.5 top-9 bottom-20 border border-white/35 rounded-[4px] pointer-events-none">
+                  <div class="scan-beam"></div>
+                </div>
+
+                <div class="absolute top-2.5 inset-x-2.5 flex flex-wrap gap-1 z-10">
+                  <span id="hero-p1-mode" class="text-[9.5px] lg:text-[11px] font-semibold bg-surface text-ink px-2 py-0.5 rounded-[3px] shadow-sm">
+                    Pregnancy Safe
+                  </span>
+                  <span id="hero-p1-feel" class="text-[9.5px] lg:text-[10.5px] font-medium bg-black/65 backdrop-blur-sm text-white border border-white/25 px-2 py-0.5 rounded-[3px]">
+                    Feeling: Bloated
+                  </span>
+                </div>
+
+                <div class="absolute bottom-2.5 inset-x-2.5 bg-paper/95 backdrop-blur-md text-ink rounded-[5px] p-2 lg:p-3 z-10">
+                  <p id="hero-p1-status" class="text-[9.5px] lg:text-[11px] font-semibold text-accent uppercase tracking-wider leading-tight">
+                    Scanning Osteria del Sole…
+                  </p>
+                  <p id="hero-p1-sub" class="text-[10px] lg:text-[11.5px] text-ink-muted mt-0.5 leading-snug">
+                    Reading 18 dishes · FDA &amp; NHS rules
+                  </p>
+                  <div class="mt-1.5 h-1 w-full bg-hairline rounded-full overflow-hidden">
+                    <div id="hero-p1-bar" class="h-full bg-accent transition-all duration-700" style="width: 42%;"></div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- PHONE 2: Live Results with Real Food Photography & Waiter Swap -->
-        <div class="phone-frame w-[258px] sm:w-[264px] flex-shrink-0 sm:translate-y-6 transition-transform duration-500" id="hero-phone-2">
-          <div class="phone-screen h-[505px] flex flex-col bg-paper text-ink">
-            <!-- Status bar -->
-            <div class="px-5 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-medium text-ink">
-              <span>9:41</span>
-              <div class="phone-island"></div>
-              <span>5G</span>
-            </div>
-
-            <!-- App Header -->
-            <div class="px-4 pb-2.5 border-b border-hairline flex items-baseline justify-between">
-              <div>
-                <p class="text-[10px] uppercase tracking-wider text-ink-faint">Top Picks · Osteria del Sole</p>
-                <p class="font-serif-editorial text-xl text-ink leading-tight">Best for Sarah</p>
+          <!-- PHONE 2: Live Results with Real Food Photography & Waiter Swap -->
+          <div class="phone-frame w-[172px] sm:w-[205px] lg:w-[248px] flex-shrink-0 translate-y-3 sm:translate-y-4 transition-transform duration-500 !p-[7px] lg:!p-[10px] !rounded-[30px] lg:!rounded-[40px]" id="hero-phone-2">
+            <div class="phone-screen h-[345px] sm:h-[405px] lg:h-[475px] flex flex-col bg-paper text-ink !rounded-[24px] lg:!rounded-[31px]">
+              <div class="px-3.5 lg:px-5 pt-2 pb-1.5 flex items-center justify-between text-[9px] lg:text-[11px] font-medium text-ink">
+                <span>9:41</span>
+                <div class="phone-island !w-12 !h-3 lg:!w-[74px] lg:!h-[18px]"></div>
+                <span>5G</span>
               </div>
-              <span id="hero-p2-badge" class="text-[10px] font-semibold text-accent bg-accent-tint px-2 py-0.5 rounded-[3px]">
-                9.4 / 10
-              </span>
-            </div>
 
-            <!-- Real Food Photo Hero Card Inside Phone 2 -->
-            <div class="p-3.5 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="relative rounded-[5px] overflow-hidden border border-hairline h-[142px]">
-                  <img
-                    id="hero-p2-img"
-                    src="/images/food-salmon.jpg"
-                    alt="Recommended dish"
-                    class="w-full h-full object-cover transition-opacity duration-300"
-                  />
-                  <div class="absolute bottom-2 left-2 bg-paper/92 backdrop-blur-sm px-2 py-0.5 rounded-[3px] text-[10px] font-semibold text-accent">
-                    #1 Top Pick
+              <div class="px-3 lg:px-4 pb-2 border-b border-hairline flex items-baseline justify-between gap-1">
+                <div class="min-w-0">
+                  <p class="text-[8.5px] lg:text-[10px] uppercase tracking-wider text-ink-faint truncate">Osteria del Sole</p>
+                  <p class="font-serif-editorial text-base lg:text-xl text-ink leading-tight">Best for Sarah</p>
+                </div>
+                <span id="hero-p2-badge" class="text-[9px] lg:text-[10px] font-semibold text-accent bg-accent-tint px-1.5 py-0.5 rounded-[3px] flex-shrink-0">
+                  9.4 / 10
+                </span>
+              </div>
+
+              <div class="p-2.5 lg:p-3.5 flex-1 flex flex-col justify-between overflow-hidden">
+                <div>
+                  <div class="relative rounded-[4px] overflow-hidden border border-hairline h-[88px] sm:h-[108px] lg:h-[135px]">
+                    <img
+                      id="hero-p2-img"
+                      src="/images/food-salmon.jpg"
+                      alt="Recommended dish"
+                      class="w-full h-full object-cover"
+                    />
+                    <div class="absolute bottom-1.5 left-1.5 bg-paper/92 backdrop-blur-sm px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold text-accent">
+                      #1 Top Pick
+                    </div>
+                  </div>
+
+                  <div class="mt-2">
+                    <p id="hero-p2-dish" class="text-[11.5px] lg:text-[13.5px] font-semibold text-ink leading-snug line-clamp-2">
+                      Herb-Roasted Salmon &amp; Quinoa
+                    </p>
+                    <p id="hero-p2-macros" class="text-[9.5px] lg:text-[11px] text-ink-muted mt-0.5 truncate">
+                      430 kcal · 40g protein · Low-mercury
+                    </p>
+                  </div>
+
+                  <div class="mt-2 p-2 bg-surface border border-hairline rounded-[4px]">
+                    <div class="flex items-center justify-between text-[9.5px] lg:text-[11px] gap-1">
+                      <span id="hero-p2-flag-dish" class="font-semibold text-ink truncate">Classic Caesar Salad</span>
+                      <span class="font-semibold text-warn flex-shrink-0">Caution</span>
+                    </div>
+                    <p id="hero-p2-flag-reason" class="text-[9px] lg:text-[10.5px] text-ink-muted mt-0.5 leading-snug line-clamp-2">
+                      Raw egg dressing flagged in Pregnancy Safe.
+                    </p>
                   </div>
                 </div>
 
-                <div class="mt-2.5">
-                  <p id="hero-p2-dish" class="text-[14px] font-semibold text-ink leading-snug">
-                    Herb-Roasted Salmon &amp; Quinoa
-                  </p>
-                  <p id="hero-p2-macros" class="text-[11px] text-ink-muted mt-0.5">
-                    430 kcal · 40g protein · Low-mercury
+                <div class="mt-2 p-2 bg-ink text-white rounded-[4px]">
+                  <p class="text-[8.5px] lg:text-[9.5px] uppercase tracking-wider text-white/65">Show Waiter</p>
+                  <p id="hero-p2-swap" class="text-[9.5px] lg:text-[11px] text-white/95 mt-0.5 leading-snug line-clamp-2">
+                    "Dressing on the side with lemon &amp; olive oil instead."
                   </p>
                 </div>
-
-                <!-- Second item / Flagged warning -->
-                <div class="mt-3 p-2.5 bg-surface border border-hairline rounded-[4px]">
-                  <div class="flex items-center justify-between text-[11px]">
-                    <span id="hero-p2-flag-dish" class="font-semibold text-ink">Classic Caesar Salad</span>
-                    <span class="font-semibold text-warn">Caution</span>
-                  </div>
-                  <p id="hero-p2-flag-reason" class="text-[10.5px] text-ink-muted mt-0.5 leading-snug">
-                    Raw egg dressing flagged in Pregnancy Safe.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Bilingual Waiter Hack Strip inside Phone 2 -->
-              <div class="mt-3 p-2.5 bg-ink text-white rounded-[4px]">
-                <p class="text-[9.5px] uppercase tracking-wider text-white/65">Make It Cleaner · Show Waiter</p>
-                <p id="hero-p2-swap" class="text-[11px] text-white/95 mt-0.5 leading-snug">
-                  "Dressing on the side with lemon &amp; olive oil instead."
-                </p>
               </div>
             </div>
           </div>
+
         </div>
 
+        <!-- Compact Live Step Controls tucked cleanly under the two phones -->
+        <div class="mt-7 grid grid-cols-3 gap-2 w-full max-w-[426px] lg:max-w-[512px] text-[11.5px]">
+          <button type="button" data-hero-step="0" class="hero-step-btn text-left px-3 py-2 border border-ink bg-surface rounded-[4px] cursor-pointer transition-all">
+            <span class="font-mono text-[10px] text-accent mr-1">01</span>
+            <span class="font-semibold text-ink">Scan</span>
+          </button>
+          <button type="button" data-hero-step="1" class="hero-step-btn text-left px-3 py-2 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all">
+            <span class="font-mono text-[10px] text-ink-faint mr-1">02</span>
+            <span class="font-medium text-ink-muted">Feel</span>
+          </button>
+          <button type="button" data-hero-step="2" class="hero-step-btn text-left px-3 py-2 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all">
+            <span class="font-mono text-[10px] text-ink-faint mr-1">03</span>
+            <span class="font-medium text-ink-muted">Picks</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
