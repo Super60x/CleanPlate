@@ -7,6 +7,15 @@ import { ProfileProvider, useProfile } from '../src/contexts/ProfileContext';
 import { SubscriptionProvider } from '../src/contexts/SubscriptionContext';
 import { colors } from '../src/theme/tokens';
 
+if (typeof window !== 'undefined' && window.location?.search?.includes('reset=1')) {
+  try {
+    window.localStorage.clear();
+  } catch {
+    // ignore storage errors
+  }
+  window.history.replaceState({}, '', '/');
+}
+
 function RootNavigator() {
   const { onboardingCompleted, isLoading } = useProfile();
   const segments = useSegments();

@@ -1,26 +1,36 @@
 import type { BodyMode, SafetyStatus } from '../../shared/types';
 
 export const colors = {
-  // Brand & Primary
-  primary: '#22B35E',
-  primaryDark: '#178A47',
-  primarySoft: '#E8F7EE',
-  primaryMuted: '#C7ECD6',
+  // Brand & Primary (Fresh Herb Green)
+  primary: '#1E8E4E',
+  primaryDark: '#146B39',
+  primarySoft: '#EAF6EE',
+  primaryMuted: '#C5E6D1',
 
-  // Editorial Health Light Surfaces
-  background: '#FAFBF9',
+  // Warm Culinary Accents (Heirloom Carrot / Terracotta / Apricot / Saffron)
+  accent: '#E06B38',
+  accentDark: '#BC5022',
+  accentSoft: '#FFF2EA',
+  accentMuted: '#FAD5BE',
+  saffron: '#E29B22',
+  saffronSoft: '#FEF6E4',
+  berry: '#C45374',
+  berrySoft: '#FCEEF2',
+
+  // Editorial Warm Paper Surfaces
+  background: '#FBF8F3',
   surface: '#FFFFFF',
-  surfaceElevated: '#F4F7F4',
-  surfaceMuted: '#EDF2EE',
+  surfaceElevated: '#F6F1E9',
+  surfaceMuted: '#EFE8DC',
 
   // Borders & Dividers
-  border: '#E2E8E4',
-  borderSubtle: '#EEF2EF',
+  border: '#E7DFD3',
+  borderSubtle: '#F1EAE0',
 
-  // Ink & Typography
-  textPrimary: '#162019',
-  textSecondary: '#4A5A50',
-  textMuted: '#738379',
+  // Ink & Typography (Warm Charcoal)
+  textPrimary: '#1E1B18',
+  textSecondary: '#544C44',
+  textMuted: '#81776D',
   textOnPrimary: '#FFFFFF',
 
   // Semantic Safety Tokens
@@ -55,14 +65,14 @@ export const colors = {
     lowBg: '#FDECEC',
   },
 
-  // Body & Life Mode Accents
+  // Body & Life Mode Accents (vibrant culinary spectrum — not all green)
   modes: {
-    weight_loss_glp1: '#22B35E',
-    pregnancy: '#D96B8A',
-    period_cycle: '#B85D9C',
-    blood_sugar_pcos: '#2E86AB',
+    weight_loss_glp1: '#E06B38',
+    pregnancy: '#D45B7A',
+    period_cycle: '#9E5490',
+    blood_sugar_pcos: '#2E7FA8',
     allergies_gut: '#D9822B',
-    clean_fitness: '#1F9D7A',
+    clean_fitness: '#1E8E4E',
   } satisfies Record<BodyMode, string>,
 } as const;
 

@@ -172,35 +172,53 @@ const bodyModes = [
 const feelings = [
   {
     id: "bloated",
-    label: "Bloated",
+    label: "I Feel Bloated",
+    tag: "Pre-Meal & Post-Meal",
     image: "/images/food-seabass.jpg",
     dish: "Grilled Branzino & Steamed Greens",
     macros: "380 kcal · 41g P · Low sodium",
-    shift: "Lowers sodium ceiling, prioritizes steamed/grilled prep, flags creamy or salty broths.",
+    shift: "Log 'Bloated' after heavy/creamy meals — Clean Plate learns your personal sodium & dairy triggers and promotes lighter, low-bloat picks next time.",
+    learned: "AI Learned: Flagging heavy cream & high-sodium broths (>1,100 mg) for future scans.",
+  },
+  {
+    id: "itchy",
+    label: "I Feel Itchy",
+    tag: "Symptom Learning",
+    image: "/images/food-salmon.jpg",
+    dish: "Simple Herb-Roasted Salmon & Quinoa",
+    macros: "430 kcal · 40g P · Minimal ingredients",
+    shift: "Tap 'Itchy' after a meal and Clean Plate cross-checks common histamine & allergen culprits (shellfish, nuts, sesame, sauces) to warn you earlier on future menus.",
+    learned: "AI Learned: Adding extra caution on sesame, shellfish & unlisted sauces.",
   },
   {
     id: "low_energy",
-    label: "Low Energy",
+    label: "Fatigue / Crash",
+    tag: "Symptom Learning",
     image: "/images/food-bowl.jpg",
     dish: "Warm Lentil, Spinach & Chicken Bowl",
     macros: "490 kcal · 44g P · High iron",
-    shift: "Prioritizes iron, B-vitamins, and steady complex carbs over afternoon crash meals.",
+    shift: "Logged an afternoon crash after white rice or pasta? Clean Plate shifts your future scans toward iron, fiber, and steady-energy protein pairings.",
+    learned: "AI Learned: Flagging high-GI refined carbs + sweet glazes on future menus.",
   },
   {
     id: "post_workout",
     label: "Post-Workout",
+    tag: "Right Now",
     image: "/images/food-salmon.jpg",
     dish: "Herb-Roasted Salmon & Quinoa",
     macros: "540 kcal · 46g P · 48g C",
-    shift: "Re-ranks for 40g+ lean protein and clean glycogen recovery.",
+    shift: "Re-ranks the menu for 40g+ lean protein and clean glycogen recovery.",
+    learned: "Active for this scan: Boosting high-protein recovery dishes.",
   },
   {
     id: "light_appetite",
     label: "Light Appetite",
+    tag: "Right Now",
     image: "/images/food-seabass.jpg",
     dish: "Half-Portion Sea Bass & Blistered Tomatoes",
     macros: "290 kcal · 30g P · Light plate",
-    shift: "Surfaces lighter, high-protein plates that won't overwhelm your stomach.",
+    shift: "Surfaces lighter, easy-to-digest high-protein plates that won't overwhelm your stomach.",
+    learned: "Active for this scan: Prioritizing smaller, gentle-on-stomach plates.",
   },
 ];
 
@@ -645,22 +663,25 @@ const faqs = [
   <section id="interactive-phones" class="py-20 sm:py-24 border-b border-hairline bg-surface">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch reveal">
 
-      <!-- Left: Interactive "How I Feel Right Now" Visual Card -->
+      <!-- Left: Interactive "How Do You Feel?" + Post-Meal AI Learning -->
       <div class="bg-paper border border-hairline rounded-[6px] p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <p class="text-[12px] uppercase tracking-[0.16em] text-accent font-semibold mb-2">
-            1-Tap Daily Check-In
+            Symptom Check-In · AI Learns From You
           </p>
           <h3 class="font-serif-editorial text-3xl text-ink">
-            Tap how you feel right now.
+            Tap how you feel — before or after eating.
           </h3>
+          <p class="mt-2 text-[13.5px] text-ink-muted leading-relaxed">
+            Log symptoms like <strong>bloated</strong> or <strong>itchy</strong> after a meal. Clean Plate learns your personal trigger patterns and warns you automatically on future menus.
+          </p>
 
           <div class="mt-4 flex flex-wrap gap-2">
             {feelings.map((f, idx) => (
               <button
                 type="button"
                 data-feeling-btn={f.id}
-                class={`feeling-btn px-3.5 py-2 text-[13px] font-medium border rounded-[4px] transition-all cursor-pointer ${
+                class={`feeling-btn px-3 py-2 text-[12.5px] font-medium border rounded-[4px] transition-all cursor-pointer ${
                   idx === 0
                     ? "bg-ink text-white border-ink"
                     : "bg-surface text-ink-muted border-hairline hover:border-ink/40 hover:text-ink"
@@ -672,16 +693,17 @@ const faqs = [
           </div>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-5">
           {feelings.map((f, idx) => (
             <div data-feeling-panel={f.id} class={`feeling-panel ${idx === 0 ? "block stage-enter" : "hidden"} bg-surface border border-hairline rounded-[5px] overflow-hidden`}>
               <div class="grid grid-cols-1 sm:grid-cols-12">
                 <img src={f.image} alt={f.dish} class="sm:col-span-5 w-full h-[160px] sm:h-full object-cover" />
                 <div class="sm:col-span-7 p-4 flex flex-col justify-center">
-                  <p class="text-[10.5px] uppercase tracking-wider text-accent font-semibold">Promoted to #1</p>
+                  <p class="text-[10px] uppercase tracking-wider text-accent font-semibold">{f.tag}</p>
                   <p class="text-[15px] font-semibold text-ink mt-0.5">{f.dish}</p>
-                  <p class="text-[12px] font-mono text-ink-muted mt-1">{f.macros}</p>
+                  <p class="text-[12px] font-mono text-ink-muted mt-0.5">{f.macros}</p>
                   <p class="text-[12.5px] text-ink-muted mt-2 leading-snug">{f.shift}</p>
+                  <p class="mt-2.5 pt-2 border-t border-hairline text-[11.5px] font-medium text-ink">{f.learned}</p>
                 </div>
               </div>
             </div>
