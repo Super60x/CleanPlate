@@ -36,14 +36,32 @@ export async function getOrCreateDeviceId(): Promise<string> {
   }
 
   inflightDeviceIdPromise = (async () => {
-    const existing = await SecureStore.getItemAsync(DEVICE_ID_KEY);
-    if (typeof existing === 'string' && existing.trim().length > 0) {
-      return existing.trim();
+    try {
+      if (typeof SecureStore.getItemAsync === 'function') {
+        const existing = await SecureStore.getItemAsync(DEVICE_ID_KEY);
+        if (typeof existing === 'string' && existing.trim().length > 0) {
+          return existing.trim();
+        }
+
+        const created = generateUuidV4();
+        await SecureStore.setItemAsync(DEVICE_ID_KEY, created);
+        return created;
+      }
+    } catch {
+      // Fall through to web localStorage fallback when SecureStore is unavailable (e.g. Expo Web).
     }
 
-    const created = generateUuidV4();
-    await SecureStore.setItemAsync(DEVICE_ID_KEY, created);
-    return created;
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const existing = window.localStorage.getItem(DEVICE_ID_KEY);
+      if (existing && existing.trim().length > 0) {
+        return existing.trim();
+      }
+      const created = generateUuidV4();
+      window.localStorage.setItem(DEVICE_ID_KEY, created);
+      return created;
+    }
+
+    return generateUuidV4();
   })().finally(() => {
     inflightDeviceIdPromise = null;
   });

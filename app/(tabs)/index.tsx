@@ -217,10 +217,11 @@ export default function ScanHubScreen() {
       }
 
       if (error instanceof UnreadableMenuError) {
-        Alert.alert(
-          'Couldn’t Read Menu',
-          'Try a clearer photo of the menu — your free scan wasn’t used!',
-        );
+        const msg = 'Try a clearer photo of the menu — your free scan wasn’t used!';
+        if (typeof window !== 'undefined' && typeof window.alert === 'function') {
+          console.warn('[CleanPlate] UnreadableMenuError:', msg);
+        }
+        Alert.alert('Couldn’t Read Menu', msg);
         return;
       }
 
@@ -228,6 +229,7 @@ export default function ScanHubScreen() {
         error instanceof Error
           ? error.message
           : 'Something went wrong while analyzing the menu. Please try again.';
+      console.error('[CleanPlate] Analysis failed:', message);
       Alert.alert('Analysis Unavailable', message);
     } finally {
       setIsAnalyzing(false);
