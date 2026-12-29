@@ -1,0 +1,48 @@
+{
+  "version": "2026-01",
+  "authorities": ["NHS", "NIH"],
+  "thresholds": {
+    "highSodiumMg": 1200,
+    "highSugarGrams": 25
+  },
+  "caffeineKeywords": [
+    "espresso",
+    "cold brew",
+    "coffee",
+    "energy drink",
+    "matcha",
+    "americano",
+    "macchiato"
+  ],
+  "nutrientBoostKeywords": [
+    "salmon",
+    "sardines",
+    "mackerel",
+    "walnut",
+    "chia",
+    "flax",
+    "spinach",
+    "kale",
+    "lentil",
+    "lentils",
+    "chickpea",
+    "chickpeas",
+    "black bean",
+    "edamame",
+    "quinoa",
+    "avocado",
+    "pumpkin seed",
+    "dark chocolate",
+    "beef",
+    "steak",
+    "turkey"
+  ],
+  "warnings": {
+    "highSodiumBloat": "High sodium (>1,200 mg) may worsen fluid retention and bloating; ask for sauces on the side and extra water (NHS guidance).",
+    "highSugar": "High sugar content may trigger energy dips or worsen menstrual discomfort (NHS / NIH guidance).",
+    "caffeine": "High caffeine can aggravate cramps and dehydration during your cycle (NHS guidance)."
+  },
+  "benefits": {
+    "nutrientSupport": "Provides iron, magnesium, or omega-3 rich ingredients supportive during menstruation and low-energy days (NIH / NHS guidance)."
+  }
+}

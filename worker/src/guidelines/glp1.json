@@ -1,0 +1,40 @@
+{
+  "version": "2026-01",
+  "authorities": [],
+  "thresholds": {
+    "highFatGrams": 35,
+    "heavyCalories": 850,
+    "proteinFirstMinGrams": 25,
+    "lightCaloriesMax": 600,
+    "gentleMaxFatGrams": 22
+  },
+  "heavyGreasyKeywords": [
+    "deep fried",
+    "deep-fried",
+    "fried",
+    "crispy",
+    "battered",
+    "tempura",
+    "loaded",
+    "nachos",
+    "greasy",
+    "heavy cream",
+    "alfredo",
+    "carbonara",
+    "beurre blanc",
+    "butter sauce",
+    "poutine",
+    "queso",
+    "onion rings",
+    "fries",
+    "wings",
+    "cheeseburger"
+  ],
+  "warnings": {
+    "heavyGreasy": "Deep-fried, heavy, or greasy dishes digest slowly and may trigger nausea or fullness discomfort on GLP-1 or light-appetite days.",
+    "highFatCalories": "High fat or dense calorie load may feel overly heavy on a GLP-1 or smaller-portion plan; consider sharing or requesting lighter prep."
+  },
+  "benefits": {
+    "proteinFirstLight": "Protein-forward, lighter-fat option well suited for GLP-1 satiety and steady energy."
+  }
+}

@@ -1,55 +1,45 @@
-const IS_IOS = process.env.EAS_BUILD_PLATFORM === 'ios';
-
-// iOS-only plugins go in iosPlugins, Android-only in androidPlugins.
-// Both-platform plugins go directly in the plugins array.
-const iosPlugins = [
-  // Add iOS-only plugins here, e.g. 'react-native-purchases'
-];
-
-const androidPlugins = [
-  // Add Android-only plugins here
-];
-
 module.exports = {
   expo: {
     name: "Clean Plate",
     slug: "CleanPlate",
-    version: "1.0.0",
+    version: "2.0.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "light",
     scheme: "cleanplate",
-    newArchEnabled: false,
+    newArchEnabled: true,
     splash: {
       image: "./assets/splash-icon.png",
       resizeMode: "contain",
-      backgroundColor: "#22B35E",
+      backgroundColor: "#FAFBF9",
     },
     ios: {
       supportsTablet: false,
       bundleIdentifier: "com.cleanplateai.app",
+      infoPlist: {
+        ITSAppUsesNonExemptEncryption: false,
+      },
     },
     android: {
       adaptiveIcon: {
         foregroundImage: "./assets/adaptive-icon.png",
         backgroundColor: "#22B35E",
       },
-      edgeToEdgeEnabled: false,
+      edgeToEdgeEnabled: true,
       package: "com.cleanplateai.app",
-    },
-    web: {
-      favicon: "./assets/favicon.png",
     },
     plugins: [
       "expo-router",
+      "expo-secure-store",
+      "expo-localization",
       [
         "expo-image-picker",
         {
-          photosPermission: "Allow Clean Plate to access your photos to scan menus.",
+          photosPermission: "Allow Clean Plate to access your photos to scan restaurant menus.",
           cameraPermission: "Allow Clean Plate to take photos of restaurant menus.",
+          microphonePermission: false,
         },
       ],
-      ...(IS_IOS ? iosPlugins : androidPlugins),
     ],
     extra: {
       router: {},

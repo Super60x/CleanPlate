@@ -1,51 +1,253 @@
 ---
 import '../styles/global.css';
 
-const siteName = "Clean Plate AI";
-const tagline = "Eat Clean, Anywhere";
-const description = "Scan any restaurant menu with AI. Get instant health scores, USDA-verified nutrition data, and personalized recommendations. Free 7-day trial.";
+const siteName = "Clean Plate";
+const tagline = "Eat out without guessing — tailored to your body today.";
+const description = "Photograph any restaurant menu to see your Top 3 Picks, safety flags for Pregnancy, Period, GLP-1, PCOS, and Allergies, plus bilingual waiter ordering swaps — grounded in official FDA, EU 1169/2011, NHS, CDC, ACOG & ADA guidelines.";
 const siteUrl = "https://cleanplateai.com";
 
-const features = [
-  { icon: "scan", title: "Unlimited Menu Scans", desc: "Point your camera at any restaurant menu and get instant analysis." },
-  { icon: "nutrition", title: "USDA-Verified Nutrition", desc: "Real nutrition data from the USDA FoodData Central database." },
-  { icon: "heart", title: "Personalized Scores", desc: "Health scores tailored to your dietary goals and restrictions." },
-  { icon: "history", title: "Full Scan History", desc: "Save and revisit every restaurant you've analyzed." },
+const appStoreUrl = "#waitlist";
+
+const foodShowcase = [
+  {
+    image: "/images/food-burger.jpg",
+    alt: "Double cheeseburger, french fries, and creamy dipping sauce",
+    mode: "Weight Loss · GLP-1",
+    verdict: "avoid",
+    score: "2.4",
+    dish: "Double Cheeseburger & Fries",
+    macros: "1,140 kcal · 54g fat · 1,680 mg sodium",
+    note: "Deep-fried sides & heavy cheese load trigger GLP-1 nausea and calorie overload.",
+    swap: "Swap: Single grilled chicken burger, no mayo, side salad → 7.8/10",
+  },
+  {
+    image: "/images/food-rice-bowl.jpg",
+    alt: "Asian grilled chicken and steamed white jasmine rice bowl with edamame and avocado",
+    mode: "Blood Sugar · PCOS",
+    verdict: "caution",
+    score: "6.2",
+    dish: "Sesame Chicken & White Rice Bowl",
+    macros: "690 kcal · 36g P · 78g refined carbs",
+    note: "Sweet glaze over white jasmine rice causes a sharp post-meal glucose spike.",
+    swap: "Swap: Glaze on the side, half rice, extra edamame & avocado → 8.9/10",
+  },
+  {
+    image: "/images/food-salmon.jpg",
+    alt: "Herb-roasted wild salmon with warm quinoa and charred broccolini",
+    mode: "Pregnancy Safe",
+    verdict: "safe",
+    score: "9.4",
+    dish: "Herb-Roasted Salmon & Quinoa",
+    macros: "430 kcal · 40g P · Low-mercury",
+    note: "Fully cooked omega-3s, iron & folate — zero raw-egg or soft-cheese risk.",
+    swap: "Order as-is · Safe across all trimesters",
+  },
 ];
 
-const steps = [
-  { num: "1", title: "Snap", desc: "Take a photo of any restaurant menu", image: "/images/screen4.png" },
-  { num: "2", title: "Analyze", desc: "AI reads every dish and scores it 1-100", image: "/images/screen3.png" },
-  { num: "3", title: "Eat Smart", desc: "See what's clean, what to avoid, and why", image: "/images/screen2.png" },
+const bodyModes = [
+  {
+    num: "01",
+    id: "pregnancy",
+    title: "Pregnancy Safe",
+    summary: "Flags raw egg dressings, unpasteurized soft cheeses, deli meats, high-mercury seafood, and hidden alcohol — tuned to your trimester.",
+    authority: "FDA · CDC · NHS · ACOG",
+    image: "/images/food-salmon.jpg",
+    topPick: {
+      name: "Herb-Roasted Salmon & Quinoa",
+      score: "9.4",
+      macros: "430 kcal · 40g P · Folate + Iron",
+      note: "Fully cooked low-mercury omega-3s and gentle whole grains.",
+    },
+    flagged: {
+      name: "Classic Caesar Salad",
+      status: "Caution",
+      reason: "Traditional dressing often contains raw egg & unpasteurized cheese.",
+      swap: "Ask if pasteurized, or swap for lemon & olive oil.",
+    },
+  },
+  {
+    num: "02",
+    id: "period",
+    title: "Period & Cycle Support",
+    summary: "Highlights iron, magnesium, and anti-bloating dishes while flagging heavy sodium and sugar spikes that worsen cramps or fatigue.",
+    authority: "NHS · NIH ODS",
+    image: "/images/food-bowl.jpg",
+    topPick: {
+      name: "Warm Lentil, Spinach & Chicken Bowl",
+      score: "9.2",
+      macros: "490 kcal · 44g P · High Iron",
+      note: "Replenishes iron and magnesium without heavy sodium bloat.",
+    },
+    flagged: {
+      name: "Crispy Soy-Glazed Ramen",
+      status: "Caution",
+      reason: "Very high sodium broth (~1,850 mg) intensifies water retention.",
+      swap: "Ask for half broth, extra greens, and soft-boiled egg.",
+    },
+  },
+  {
+    num: "03",
+    id: "glp1",
+    title: "Weight Loss & GLP-1",
+    summary: "Prioritizes protein-first, lighter, easy-to-digest portions while putting a big red Avoid flag on greasy fast-food combos and heavy cream sauces.",
+    authority: "Clinical GLP-1 Guidance",
+    image: "/images/food-burger.jpg",
+    verdict: "avoid",
+    topPick: {
+      name: "Double Cheeseburger & Fries",
+      score: "2.4",
+      macros: "1,140 kcal · 54g Fat · Heavy Oil",
+      note: "Flagged Avoid: deep-fried sides & melted cheese trigger GLP-1 nausea.",
+    },
+    flagged: {
+      name: "Better Choice on Menu",
+      status: "Safe",
+      reason: "Grilled Chicken Wrap (no mayo) + Side Salad scores 8.6 / 10.",
+      swap: "Order grilled protein, skip fries & creamy sauces.",
+    },
+  },
+  {
+    num: "04",
+    id: "pcos",
+    title: "Blood Sugar & PCOS",
+    summary: "Favors low-glycemic pairings of protein, fiber, and healthy fats while flagging sugary glazes and large white-rice portions.",
+    authority: "ADA · Glycemic Principles",
+    image: "/images/food-rice-bowl.jpg",
+    verdict: "caution",
+    topPick: {
+      name: "Sesame Chicken & White Rice Bowl",
+      score: "6.2",
+      macros: "690 kcal · 36g P · 78g Carbs",
+      note: "Caution: white rice + sweet glaze spikes blood sugar without a swap.",
+    },
+    flagged: {
+      name: "1-Tap Waiter Upgrade",
+      status: "Caution",
+      reason: "Glaze on side + half rice + extra edamame jumps score to 8.9 / 10.",
+      swap: "Ask for glaze on the side and double greens for half the rice.",
+    },
+  },
+  {
+    num: "05",
+    id: "allergies",
+    title: "Allergies & Gut Sensitive",
+    summary: "Deterministic checks against FDA Top 9 and EU 14 major allergens plus your custom avoid list, paired with clear server scripts.",
+    authority: "FDA Top 9 · EU 1169/2011",
+    image: "/images/food-seabass.jpg",
+    topPick: {
+      name: "Lemon Grilled Branzino & Tomatoes",
+      score: "9.3",
+      macros: "380 kcal · 41g P · Clean Prep",
+      note: "Simple whole ingredients with minimal hidden cross-contact risk.",
+    },
+    flagged: {
+      name: "Thai Peanut Noodle Stir-Fry",
+      status: "Avoid",
+      reason: "Contains declared allergen (peanuts) and likely sesame/soy base.",
+      swap: "Skip dish; confirm clean-pan prep before ordering plain grilled protein.",
+    },
+  },
+  {
+    num: "06",
+    id: "fitness",
+    title: "Clean Eating & High Protein",
+    summary: "Cuts through menu descriptions to surface whole-food ingredients, lean protein density, and realistic macro estimates.",
+    authority: "Whole-Food Macro Guide",
+    image: "/images/food-salmon.jpg",
+    topPick: {
+      name: "Herb-Roasted Salmon & Quinoa",
+      score: "9.3",
+      macros: "430 kcal · 40g P · 34g C",
+      note: "Minimal processing, omega-3 fats, and balanced recovery carbs.",
+    },
+    flagged: {
+      name: "Loaded Crispy Chicken Wrap",
+      status: "Caution",
+      reason: "Breaded fillet + mayo adds ~42g refined fat with modest protein.",
+      swap: "Request grilled chicken, mustard vinaigrette, and side greens.",
+    },
+  },
+];
+
+const feelings = [
+  {
+    id: "bloated",
+    label: "I Feel Bloated",
+    tag: "Pre-Meal & Post-Meal",
+    image: "/images/food-seabass.jpg",
+    dish: "Grilled Branzino & Steamed Greens",
+    macros: "380 kcal · 41g P · Low sodium",
+    shift: "Log 'Bloated' after heavy/creamy meals — Clean Plate learns your personal sodium & dairy triggers and promotes lighter, low-bloat picks next time.",
+    learned: "AI Learned: Flagging heavy cream & high-sodium broths (>1,100 mg) for future scans.",
+  },
+  {
+    id: "itchy",
+    label: "I Feel Itchy",
+    tag: "Symptom Learning",
+    image: "/images/food-salmon.jpg",
+    dish: "Simple Herb-Roasted Salmon & Quinoa",
+    macros: "430 kcal · 40g P · Minimal ingredients",
+    shift: "Tap 'Itchy' after a meal and Clean Plate cross-checks common histamine & allergen culprits (shellfish, nuts, sesame, sauces) to warn you earlier on future menus.",
+    learned: "AI Learned: Adding extra caution on sesame, shellfish & unlisted sauces.",
+  },
+  {
+    id: "low_energy",
+    label: "Fatigue / Crash",
+    tag: "Symptom Learning",
+    image: "/images/food-bowl.jpg",
+    dish: "Warm Lentil, Spinach & Chicken Bowl",
+    macros: "490 kcal · 44g P · High iron",
+    shift: "Logged an afternoon crash after white rice or pasta? Clean Plate shifts your future scans toward iron, fiber, and steady-energy protein pairings.",
+    learned: "AI Learned: Flagging high-GI refined carbs + sweet glazes on future menus.",
+  },
+  {
+    id: "post_workout",
+    label: "Post-Workout",
+    tag: "Right Now",
+    image: "/images/food-salmon.jpg",
+    dish: "Herb-Roasted Salmon & Quinoa",
+    macros: "540 kcal · 46g P · 48g C",
+    shift: "Re-ranks the menu for 40g+ lean protein and clean glycogen recovery.",
+    learned: "Active for this scan: Boosting high-protein recovery dishes.",
+  },
+  {
+    id: "light_appetite",
+    label: "Light Appetite",
+    tag: "Right Now",
+    image: "/images/food-seabass.jpg",
+    dish: "Half-Portion Sea Bass & Blistered Tomatoes",
+    macros: "290 kcal · 30g P · Light plate",
+    shift: "Surfaces lighter, easy-to-digest high-protein plates that won't overwhelm your stomach.",
+    learned: "Active for this scan: Prioritizing smaller, gentle-on-stomach plates.",
+  },
+];
+
+const officialSources = [
+  { authority: "FDA", scope: "Top 9 Allergens & Seafood Mercury", url: "https://www.fda.gov/food/food-labeling-nutrition/food-allergies" },
+  { authority: "EU 1169/2011", scope: "14 Mandatory Food Allergens", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169" },
+  { authority: "NHS", scope: "Pregnancy Food Safety & Cycle Nutrition", url: "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/" },
+  { authority: "CDC", scope: "Listeria & Foodborne Illness Prevention", url: "https://www.cdc.gov/listeria/prevention/index.html" },
+  { authority: "ACOG", scope: "Nutrition During Pregnancy", url: "https://www.acog.org/womens-health/faqs/nutrition-during-pregnancy" },
+  { authority: "ADA", scope: "Blood Sugar & Balanced Nutrition", url: "https://diabetes.org/food-nutrition/eating-healthy" },
 ];
 
 const faqs = [
-  { q: "How does Clean Plate analyze menus?", a: "We use AI to read your menu photo and analyze every dish. Nutrition data is then cross-referenced with the USDA FoodData Central database for verified accuracy." },
-  { q: "What dietary preferences are supported?", a: "Vegan, vegetarian, gluten-free, dairy-free, keto, low-carb, and health goals like weight loss, muscle gain, low sugar, low sodium, and high protein." },
-  { q: "Is my data private?", a: "Yes. Your scans are stored securely in your personal account. We never share your data with third parties." },
-  { q: "Does it work at any restaurant?", a: "Yes — any menu you can photograph. Chain restaurants, local spots, fine dining, fast food. If you can read it, Clean Plate can analyze it." },
-  { q: "What happens after the free trial?", a: "Your 7-day trial gives you full premium access. After that, choose monthly or annual billing. Cancel anytime — you won't be charged if you cancel before the trial ends." },
-  { q: "How accurate is the nutrition data?", a: "Dishes matched to the USDA database show verified data with a USDA badge. For dishes without an exact match, our AI provides informed estimates clearly labeled as such." },
-];
-
-const diets = ["Vegan", "Vegetarian", "Gluten-Free", "Dairy-Free", "Keto", "Low-Carb", "High-Protein", "Low-Sugar"];
-
-// Store links (update these when approved)
-const appStoreUrl = "#waitlist";
-const playStoreUrl = "https://play.google.com/store/apps/details?id=com.cleanplateai.app";
-
-// Testimonials — diverse personas
-const testimonials = [
-  { name: "Sarah M.", tag: "Keto", text: "I've been doing keto for 2 years and eating out was always stressful. Clean Plate found me a perfect 9.2-scored steak bowl I never would've spotted. It actually understands macro ratios.", avatar: "SM" },
-  { name: "David R.", tag: "Fitness", text: "As someone tracking macros for bodybuilding, this is a game changer. I scanned my go-to restaurant and found 3 high-protein dishes I'd been overlooking. 38g protein, verified by USDA.", avatar: "DR" },
-  { name: "Priya K.", tag: "Vegetarian", text: "Finally an app that doesn't just say 'salad'. It scored every vegetarian option and told me which ones actually had complete proteins. The personalization is incredible.", avatar: "PK" },
-  { name: "Marcus J.", tag: "Allergies", text: "I have a severe nut allergy. Clean Plate flagged hidden almond flour in a dish I was about to order. The warnings saved me a trip to the ER. Worth every penny.", avatar: "MJ" },
-  { name: "Emma L.", tag: "Weight Loss", text: "I lost 12 lbs in 2 months just by scanning menus before ordering. Turns out my 'healthy' chicken wrap was worse than the burger. The scores don't lie.", avatar: "EL" },
-  { name: "James T.", tag: "Diabetic", text: "Managing blood sugar while eating out was impossible. Now I scan the menu and instantly see which dishes are low-sugar. My A1C has improved since using this.", avatar: "JT" },
-  { name: "Lisa W.", tag: "Vegan", text: "Most restaurant 'vegan' options are just carbs. Clean Plate scores them by actual nutritional value, not just the label. Found amazing plant-based protein options I'd never tried.", avatar: "LW" },
-  { name: "Tom H.", tag: "Gluten-Free", text: "Celiac disease makes dining out anxiety-inducing. The warnings catch hidden gluten in sauces and marinades that even waiters miss. I feel safe ordering again.", avatar: "TH" },
-  { name: "Nina C.", tag: "Clean Eating", text: "I don't follow a specific diet — I just want to eat clean. The health scores make it so simple. Green score = order it. Red score = skip it. No overthinking.", avatar: "NC" },
-  { name: "Alex P.", tag: "High Protein", text: "Trying to hit 150g protein daily while traveling for work. I scan hotel restaurant menus and it instantly finds the highest protein options. Saved my meal prep routine.", avatar: "AP" },
+  {
+    q: "How does Clean Plate personalize menu scores?",
+    a: "You pick your Body & Life Mode (Pregnancy Safe, Period & Cycle, Weight Loss / GLP-1, Blood Sugar / PCOS, Allergies & Gut, or Clean Eating), optional dietary styles and allergens, and before any scan you can tap how you feel right now.",
+  },
+  {
+    q: "Do I have to create an account before scanning?",
+    a: "No. Your profiles and scan history stay locally on your device so you can open the camera and get your Top 3 Picks in seconds.",
+  },
+  {
+    q: "How do bilingual 'Show to Waiter' hacks work?",
+    a: "Every dish includes a one-sentence customization tip. On foreign menus, Clean Plate translates the dishes and lets you show the request in the waiter's local language.",
+  },
+  {
+    q: "Is Clean Plate medical advice?",
+    a: "No. Clean Plate is grounded in official FDA, EU 1169/2011, NHS, CDC, ACOG, and ADA guidelines for informational use only. Always confirm ingredients and cross-contact directly with your server.",
+  },
 ];
 ---
 
@@ -54,546 +256,852 @@ const testimonials = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-  <!-- SEO -->
-  <title>{siteName} — Scan Any Restaurant Menu for Health Scores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>{siteName} — {tagline}</title>
   <meta name="description" content={description} />
-  <meta name="keywords" content="restaurant menu scanner, healthy eating app, nutrition scanner, clean eating, menu health score, USDA nutrition, dietary restrictions app" />
   <link rel="canonical" href={siteUrl} />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content={`${siteName} — ${tagline}`} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={siteUrl} />
-  <meta property="og:image" content={`${siteUrl}/images/og-image.png`} />
-  <meta property="og:site_name" content={siteName} />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={`${siteName} — ${tagline}`} />
-  <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={`${siteUrl}/images/og-image.png`} />
-
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    "name": siteName,
-    "operatingSystem": "iOS, Android",
-    "applicationCategory": "HealthApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": description,
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "1"
-    }
-  })} />
 </head>
 
-<body class="bg-surface antialiased">
+<body class="bg-paper text-ink antialiased selection:bg-accent-tint selection:text-accent-dark">
 
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-border">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2">
-        <img src="/images/logo.svg" alt="Clean Plate logo" width="36" height="36" class="rounded-lg" />
-        <span class="font-['Poppins'] font-bold text-lg text-text-main">Clean Plate</span>
+  <!-- NAVIGATION WITH MOBILE HAMBURGER -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-paper/92 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/images/logo.svg" alt="Clean Plate" width="30" height="30" class="rounded-[4px]" />
+        <span class="font-semibold tracking-tight text-[17px] text-ink">Clean Plate</span>
       </a>
-      <div class="hidden sm:flex items-center gap-6 text-sm text-text-secondary">
-        <a href="#how-it-works" class="hover:text-primary transition-colors">How It Works</a>
-        <a href="#features" class="hover:text-primary transition-colors">Features</a>
-        <a href="#pricing" class="hover:text-primary transition-colors">Pricing</a>
-        <a href="#faq" class="hover:text-primary transition-colors">FAQ</a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[14px] text-ink-muted">
+        <a href="#dishes" class="hover:text-ink transition-colors">Real Dishes</a>
+        <a href="#modes" class="hover:text-ink transition-colors">6 Body Modes</a>
+        <a href="#interactive-phones" class="hover:text-ink transition-colors">How It Works</a>
+        <a href="#sources" class="hover:text-ink transition-colors">Guidelines</a>
+        <a href="#pricing" class="hover:text-ink transition-colors">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#waitlist" class="hidden sm:inline-flex items-center justify-center bg-ink hover:bg-accent text-white text-[13px] font-medium px-4 py-2 rounded-[4px] transition-colors">
+          Try 1 Free Scan
+        </a>
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-hairline rounded-[4px] bg-surface text-ink"
+        >
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
       </div>
-      <a href="#waitlist" class="bg-primary hover:bg-primary-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
-        Get Early Access
-      </a>
     </div>
-  </nav>
 
-  <!-- HERO -->
-  <section class="bg-hero-bg pt-28 pb-16 sm:pt-36 sm:pb-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-      <div class="flex-1 text-center lg:text-left">
-        <p class="text-primary font-semibold text-sm uppercase tracking-wider mb-3">AI-Powered Menu Scanner</p>
-        <h1 class="font-['Poppins'] text-4xl sm:text-5xl lg:text-6xl font-bold text-text-main leading-tight">
-          Eat Clean,<br /><span class="text-primary">Anywhere</span>
-        </h1>
-        <p class="mt-5 text-lg text-text-secondary max-w-xl mx-auto lg:mx-0">
-          Scan any restaurant menu. Get instant health scores, USDA-verified nutrition data, and personalized recommendations — in seconds.
+    <div id="mobile-nav" class="mobile-drawer lg:hidden bg-surface border-b border-hairline">
+      <div class="px-5 py-4 flex flex-col divide-y divide-hairline text-[15px]">
+        <a href="#dishes" class="mobile-link py-3 text-ink font-medium">Real Dishes</a>
+        <a href="#modes" class="mobile-link py-3 text-ink font-medium">6 Body &amp; Life Modes</a>
+        <a href="#interactive-phones" class="mobile-link py-3 text-ink font-medium">Check-In &amp; Waiter Hacks</a>
+        <a href="#sources" class="mobile-link py-3 text-ink font-medium">Official Guidelines</a>
+        <a href="#pricing" class="mobile-link py-3 text-ink font-medium">Pricing</a>
+        <div class="pt-4 pb-1">
+          <a href="#waitlist" class="mobile-link block w-full text-center bg-ink text-white font-medium py-3 rounded-[4px]">
+            Try 1 Free Scan
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO WITH DUAL ANIMATED IPHONE MOCKUPS ABOVE THE FOLD -->
+  <section class="pt-20 pb-12 sm:pt-24 sm:pb-16 border-b border-hairline overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 items-center">
+      <!-- Left Copy (compact so phones sit high above the fold) -->
+      <div class="md:col-span-5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-3">
+          Restaurant Menu Scanner
         </p>
 
-        <!-- Free trial callout — prominent -->
-        <div class="mt-6 inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-5 py-2.5 mx-auto lg:mx-0">
-          <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-          <span class="text-primary-dark font-bold text-sm">7-Day Free Trial</span>
-          <span class="text-text-secondary text-sm">·</span>
-          <span class="text-text-secondary font-medium text-sm">Cancel anytime, no commitment</span>
-        </div>
+        <h1 class="font-serif-editorial text-[2.45rem] sm:text-[2.95rem] lg:text-[3.75rem] leading-[1.03] tracking-[-0.015em] text-ink">
+          Eat out without guessing — <em class="italic text-accent">tailored to your body today.</em>
+        </h1>
 
-        <!-- Store badges -->
-        <div class="mt-7 flex flex-wrap justify-center lg:justify-start gap-4">
-          <a href={appStoreUrl} class="inline-block hover:opacity-80 transition-opacity">
-            <img src="/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" class="h-[50px] w-auto" />
+        <p class="mt-4 text-[15px] lg:text-[16px] text-ink-muted leading-[1.6]">
+          Snap any restaurant menu, tap how you feel today, and see your Top 3 Picks, safety flags, and waiter swaps in seconds.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href={appStoreUrl} class="inline-flex items-center justify-center bg-ink hover:bg-accent text-white text-[13.5px] font-medium px-5 py-3 rounded-[4px] transition-colors">
+            Download for iOS
           </a>
-          <a href={playStoreUrl} class="inline-block hover:opacity-80 transition-opacity">
-            <img src="/images/google-play-badge.svg" alt="Get it on Google Play" width="168" height="50" class="h-[50px] w-auto" />
+          <a href="#modes" class="inline-flex items-center justify-center border border-ink/25 hover:border-ink text-ink text-[13.5px] font-medium px-4 py-3 rounded-[4px] transition-colors">
+            Try Live Demo
           </a>
         </div>
 
-        <!-- Waitlist form — standout -->
-        <div id="waitlist" class="mt-6 max-w-md mx-auto lg:mx-0">
-          <p class="text-sm font-semibold text-text-main mb-2">Not launched in your country yet? Get notified:</p>
-          <div class="flex flex-col sm:flex-row gap-3 bg-white rounded-2xl p-2 shadow-lg border border-gray-200">
-            <input
-              type="email"
-              id="waitlist-email"
-              placeholder="Enter your email"
-              class="flex-1 px-4 py-3 rounded-xl text-base focus:outline-none bg-transparent"
-            />
-            <button
-              id="waitlist-btn"
-              class="bg-primary hover:bg-primary-dark text-white font-bold px-6 py-3 rounded-xl transition-colors whitespace-nowrap text-base shadow-md shadow-primary/25"
-            >
-              Notify Me
-            </button>
-          </div>
-        </div>
-        <p id="waitlist-msg" class="mt-3 text-sm text-text-secondary hidden"></p>
-
-        <!-- Trust badges -->
-        <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-4">
-          <div class="flex items-center gap-2 bg-white/70 px-4 py-2 rounded-full text-sm text-text-secondary border border-border">
-            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            USDA Verified Data
-          </div>
-          <div class="flex items-center gap-2 bg-white/70 px-4 py-2 rounded-full text-sm text-text-secondary border border-border">
-            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            AI-Powered Analysis
-          </div>
-          <div class="flex items-center gap-2 bg-white/70 px-4 py-2 rounded-full text-sm text-text-secondary border border-border">
-            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            iOS + Android
-          </div>
-        </div>
+        <p class="mt-4 text-[12px] text-ink-faint">
+          1 free scan first · No signup wall · 7-day free trial
+        </p>
       </div>
 
-      <!-- Phone mockup -->
-      <div class="flex-shrink-0 relative">
-        <div class="w-[280px] sm:w-[300px] mx-auto">
-          <div class="bg-black rounded-[2.5rem] p-3 shadow-2xl">
-            <div class="rounded-[2rem] overflow-hidden">
-              <img src="/images/screen3.png" alt="Clean Plate app showing menu analysis with health scores" width="600" height="1300" class="w-full h-auto" loading="eager" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <!-- Right: Dual Animated iPhone Mockups Side-by-Side RIGHT AT THE TOP -->
+      <div class="md:col-span-7 flex flex-col items-center md:items-end">
+        <div class="flex items-start justify-center gap-3 sm:gap-4">
 
-  <!-- PROBLEM -->
-  <section class="py-16 sm:py-24 bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-      <h2 class="font-['Poppins'] text-3xl sm:text-4xl font-bold text-text-main">
-        Restaurant menus don't tell you<br class="hidden sm:block" /> what's actually healthy
-      </h2>
-      <p class="mt-4 text-lg text-text-secondary max-w-2xl mx-auto">
-        "Light" salads loaded with sugar. "Grilled" dishes drenched in butter. You're guessing every time you eat out.
-      </p>
-      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
-        <div class="flex flex-col items-center gap-3">
-          <div class="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center">
-            <svg class="w-7 h-7 text-score-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4.5c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z" /></svg>
-          </div>
-          <h3 class="font-semibold text-text-main">Misleading Labels</h3>
-          <p class="text-sm text-text-secondary">"Healthy" dishes that are actually high in sugar, sodium, and hidden fats.</p>
-        </div>
-        <div class="flex flex-col items-center gap-3">
-          <div class="w-14 h-14 rounded-2xl bg-yellow-50 flex items-center justify-center">
-            <svg class="w-7 h-7 text-score-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-          </div>
-          <h3 class="font-semibold text-text-main">No Nutrition Info</h3>
-          <p class="text-sm text-text-secondary">Most restaurants don't list calories, macros, or ingredients on their menus.</p>
-        </div>
-        <div class="flex flex-col items-center gap-3">
-          <div class="w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center">
-            <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" /></svg>
-          </div>
-          <h3 class="font-semibold text-text-main">Impossible to Compare</h3>
-          <p class="text-sm text-text-secondary">You can't objectively compare dishes when you're staring at a menu under pressure.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+          <!-- PHONE 1: Live Camera Scan + How You Feel Check-In -->
+          <div class="phone-frame w-[172px] sm:w-[205px] lg:w-[248px] flex-shrink-0 transition-transform duration-500 !p-[7px] lg:!p-[10px] !rounded-[30px] lg:!rounded-[40px]" id="hero-phone-1">
+            <div class="phone-screen h-[345px] sm:h-[405px] lg:h-[475px] flex flex-col bg-[#111512] text-white !rounded-[24px] lg:!rounded-[31px]">
+              <div class="px-3.5 lg:px-5 pt-2 pb-1 flex items-center justify-between text-[9px] lg:text-[11px] font-medium text-white/90 z-10">
+                <span>9:41</span>
+                <div class="phone-island !w-12 !h-3 lg:!w-[74px] lg:!h-[18px]"></div>
+                <span>5G</span>
+              </div>
 
-  <!-- HOW IT WORKS -->
-  <section id="how-it-works" class="py-16 sm:py-24 bg-gray-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-16">
-        <h2 class="font-['Poppins'] text-3xl sm:text-4xl font-bold text-text-main">How It Works</h2>
-        <p class="mt-4 text-lg text-text-secondary">Three steps. Ten seconds. Every dish scored.</p>
-      </div>
+              <div class="relative flex-1 overflow-hidden">
+                <img
+                  src="/images/menu-table.jpg"
+                  alt="Restaurant menu being scanned by Clean Plate"
+                  class="w-full h-full object-cover opacity-90"
+                />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/85"></div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-        {steps.map((step) => (
-          <div class="flex flex-col items-center text-center">
-            <div class="w-12 h-12 rounded-full border-2 border-primary text-primary font-['Poppins'] font-bold text-xl flex items-center justify-center mb-6">
-              {step.num}
-            </div>
-            <div class="w-[200px] mx-auto mb-6">
-              <div class="bg-black rounded-[2rem] p-2 shadow-lg">
-                <div class="rounded-[1.6rem] overflow-hidden h-[380px]">
-                  <img src={step.image} alt={`Step ${step.num}: ${step.title}`} width="400" height="867" class="w-full h-auto" loading="lazy" />
+                <div class="absolute inset-x-3.5 top-9 bottom-20 border border-white/35 rounded-[4px] pointer-events-none">
+                  <div class="scan-beam"></div>
+                </div>
+
+                <div class="absolute top-2.5 inset-x-2.5 flex flex-wrap gap-1 z-10">
+                  <span id="hero-p1-mode" class="text-[9.5px] lg:text-[11px] font-semibold bg-surface text-ink px-2 py-0.5 rounded-[3px] shadow-sm">
+                    Pregnancy Safe
+                  </span>
+                  <span id="hero-p1-feel" class="text-[9.5px] lg:text-[10.5px] font-medium bg-black/65 backdrop-blur-sm text-white border border-white/25 px-2 py-0.5 rounded-[3px]">
+                    Feeling: Bloated
+                  </span>
+                </div>
+
+                <div class="absolute bottom-2.5 inset-x-2.5 bg-paper/95 backdrop-blur-md text-ink rounded-[5px] p-2 lg:p-3 z-10">
+                  <p id="hero-p1-status" class="text-[9.5px] lg:text-[11px] font-semibold text-accent uppercase tracking-wider leading-tight">
+                    Scanning Osteria del Sole…
+                  </p>
+                  <p id="hero-p1-sub" class="text-[10px] lg:text-[11.5px] text-ink-muted mt-0.5 leading-snug">
+                    Reading 18 dishes · FDA &amp; NHS rules
+                  </p>
+                  <div class="mt-1.5 h-1 w-full bg-hairline rounded-full overflow-hidden">
+                    <div id="hero-p1-bar" class="h-full bg-accent transition-all duration-700" style="width: 42%;"></div>
+                  </div>
                 </div>
               </div>
             </div>
-            <h3 class="font-['Poppins'] text-xl font-bold text-text-main">{step.title}</h3>
-            <p class="mt-2 text-text-secondary">{step.desc}</p>
           </div>
+
+          <!-- PHONE 2: Live Results with Real Food Photography & Waiter Swap -->
+          <div class="phone-frame w-[172px] sm:w-[205px] lg:w-[248px] flex-shrink-0 translate-y-3 sm:translate-y-4 transition-transform duration-500 !p-[7px] lg:!p-[10px] !rounded-[30px] lg:!rounded-[40px]" id="hero-phone-2">
+            <div class="phone-screen h-[345px] sm:h-[405px] lg:h-[475px] flex flex-col bg-paper text-ink !rounded-[24px] lg:!rounded-[31px]">
+              <div class="px-3.5 lg:px-5 pt-2 pb-1.5 flex items-center justify-between text-[9px] lg:text-[11px] font-medium text-ink">
+                <span>9:41</span>
+                <div class="phone-island !w-12 !h-3 lg:!w-[74px] lg:!h-[18px]"></div>
+                <span>5G</span>
+              </div>
+
+              <div class="px-3 lg:px-4 pb-2 border-b border-hairline flex items-baseline justify-between gap-1">
+                <div class="min-w-0">
+                  <p class="text-[8.5px] lg:text-[10px] uppercase tracking-wider text-ink-faint truncate">Osteria del Sole</p>
+                  <p class="font-serif-editorial text-base lg:text-xl text-ink leading-tight">Best for Sarah</p>
+                </div>
+                <span id="hero-p2-badge" class="text-[9px] lg:text-[10px] font-semibold text-accent bg-accent-tint px-1.5 py-0.5 rounded-[3px] flex-shrink-0">
+                  9.4 / 10
+                </span>
+              </div>
+
+              <div class="p-2.5 lg:p-3.5 flex-1 flex flex-col justify-between overflow-hidden">
+                <div>
+                  <div class="relative rounded-[4px] overflow-hidden border border-hairline h-[88px] sm:h-[108px] lg:h-[135px]">
+                    <img
+                      id="hero-p2-img"
+                      src="/images/food-salmon.jpg"
+                      alt="Recommended dish"
+                      class="w-full h-full object-cover"
+                    />
+                    <!-- Big unmistakable Verdict Stamp Overlay (Avoid X / Caution ! / Safe ✓) -->
+                    <div id="hero-p2-overlay" class="hidden absolute inset-0 bg-black/35 flex items-center justify-center">
+                      <span id="hero-p2-stamp" class="inline-flex items-center gap-1.5 bg-danger text-white text-[11px] lg:text-[13px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-[4px] shadow-lg border border-white/40">
+                        ✕ AVOID
+                      </span>
+                    </div>
+                    <div id="hero-p2-tag" class="absolute bottom-1.5 left-1.5 bg-paper/92 backdrop-blur-sm px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold text-accent">
+                      ✓ #1 Top Pick
+                    </div>
+                  </div>
+
+                  <div class="mt-2">
+                    <p id="hero-p2-dish" class="text-[11.5px] lg:text-[13.5px] font-semibold text-ink leading-snug line-clamp-2">
+                      Herb-Roasted Salmon &amp; Quinoa
+                    </p>
+                    <p id="hero-p2-macros" class="text-[9.5px] lg:text-[11px] text-ink-muted mt-0.5 truncate">
+                      430 kcal · 40g protein · Low-mercury
+                    </p>
+                  </div>
+
+                  <div class="mt-2 p-2 bg-surface border border-hairline rounded-[4px]">
+                    <div class="flex items-center justify-between text-[9.5px] lg:text-[11px] gap-1">
+                      <span id="hero-p2-flag-dish" class="font-semibold text-ink truncate">Classic Caesar Salad</span>
+                      <span class="font-semibold text-warn flex-shrink-0">Caution</span>
+                    </div>
+                    <p id="hero-p2-flag-reason" class="text-[9px] lg:text-[10.5px] text-ink-muted mt-0.5 leading-snug line-clamp-2">
+                      Raw egg dressing flagged in Pregnancy Safe.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-2 p-2 bg-ink text-white rounded-[4px]">
+                  <p class="text-[8.5px] lg:text-[9.5px] uppercase tracking-wider text-white/65">Show Waiter</p>
+                  <p id="hero-p2-swap" class="text-[9.5px] lg:text-[11px] text-white/95 mt-0.5 leading-snug line-clamp-2">
+                    "Dressing on the side with lemon &amp; olive oil instead."
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Compact Live Step Controls tucked cleanly under the two phones -->
+        <div class="mt-7 grid grid-cols-3 gap-2 w-full max-w-[426px] lg:max-w-[512px] text-[11.5px]">
+          <button type="button" data-hero-step="0" class="hero-step-btn text-left px-3 py-2 border border-ink bg-surface rounded-[4px] cursor-pointer transition-all">
+            <span class="font-mono text-[10px] text-accent mr-1">01</span>
+            <span class="font-semibold text-ink">Scan</span>
+          </button>
+          <button type="button" data-hero-step="1" class="hero-step-btn text-left px-3 py-2 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all">
+            <span class="font-mono text-[10px] text-ink-faint mr-1">02</span>
+            <span class="font-medium text-ink-muted">Feel</span>
+          </button>
+          <button type="button" data-hero-step="2" class="hero-step-btn text-left px-3 py-2 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all">
+            <span class="font-mono text-[10px] text-ink-faint mr-1">03</span>
+            <span class="font-medium text-ink-muted">Picks</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL FOOD PHOTOGRAPHY GALLERY (VISUAL FIRST, NOT WALL OF TEXT) -->
+  <section id="dishes" class="py-18 sm:py-24 border-b border-hairline bg-surface">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[12px] uppercase tracking-[0.16em] text-accent font-semibold mb-2">
+            Real Food · Clear Verdicts
+          </p>
+          <h2 class="font-serif-editorial text-[2.3rem] sm:text-[3rem] leading-[1.06] text-ink">
+            See what actually lands on your plate.
+          </h2>
+        </div>
+        <p class="text-[14px] text-ink-muted max-w-sm">
+          Every scan pairs realistic calories, macros, and official safety rules with clear ordering swaps.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {foodShowcase.map((item) => (
+          <article class={`group bg-paper border rounded-[6px] overflow-hidden flex flex-col ${item.verdict === "avoid" ? "border-danger/45" : item.verdict === "caution" ? "border-warn/40" : "border-hairline"}`}>
+            <div class="relative h-[230px] overflow-hidden">
+              <img
+                src={item.image}
+                alt={item.alt}
+                class={`w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ${item.verdict === "avoid" ? "brightness-[0.82]" : ""}`}
+              />
+              {item.verdict === "avoid" && (
+                <div class="absolute inset-0 bg-danger/20 flex items-center justify-center pointer-events-none">
+                  <div class="flex items-center gap-2 bg-danger text-white px-4 py-2 rounded-[4px] shadow-xl border-2 border-white/80">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" /></svg>
+                    <span class="text-[14px] font-bold uppercase tracking-wider">Avoid</span>
+                  </div>
+                </div>
+              )}
+              {item.verdict === "caution" && (
+                <div class="absolute inset-0 bg-black/15 flex items-center justify-center pointer-events-none">
+                  <div class="flex items-center gap-2 bg-[#B45309] text-white px-4 py-2 rounded-[4px] shadow-xl border-2 border-white/80">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
+                    <span class="text-[13.5px] font-bold uppercase tracking-wider">Caution</span>
+                  </div>
+                </div>
+              )}
+              {item.verdict === "safe" && (
+                <div class="absolute top-3 right-3 bg-accent text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[3px] shadow-sm">
+                  ✓ Safe Pick
+                </div>
+              )}
+              <div class="absolute top-3 left-3 bg-paper/94 backdrop-blur-sm text-ink text-[11px] font-semibold px-2.5 py-1 rounded-[3px]">
+                {item.mode}
+              </div>
+              <div class={`absolute bottom-3 right-3 text-white font-serif-editorial text-2xl leading-none px-3 py-1.5 rounded-[3px] ${item.verdict === "avoid" ? "bg-danger" : item.verdict === "caution" ? "bg-[#B45309]" : "bg-ink"}`}>
+                {item.score}<span class="text-[12px] font-sans text-white/75">/10</span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-[16px] font-semibold text-ink">{item.dish}</h3>
+                <p class={`text-[12px] font-mono mt-1 ${item.verdict === "avoid" ? "text-danger" : item.verdict === "caution" ? "text-warn" : "text-accent"}`}>{item.macros}</p>
+                <p class="text-[13.5px] text-ink-muted mt-2.5 leading-relaxed">{item.note}</p>
+              </div>
+              <p class="mt-4 pt-3 border-t border-hairline text-[12.5px] text-ink font-medium">
+                {item.swap}
+              </p>
+            </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- FEATURES -->
-  <section id="features" class="py-16 sm:py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-16">
-        <h2 class="font-['Poppins'] text-3xl sm:text-4xl font-bold text-text-main">Everything You Need to Eat Clean</h2>
-        <p class="mt-4 text-lg text-text-secondary">Powerful features backed by real nutrition science.</p>
+  <!-- INTERACTIVE 6 BODY & LIFE MODES INSIDE AN IPHONE MOCKUP -->
+  <section id="modes" class="py-20 sm:py-28 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+      <div class="max-w-2xl">
+        <p class="text-[12px] uppercase tracking-[0.16em] text-accent font-semibold mb-2">
+          Six Body &amp; Life Modes
+        </p>
+        <h2 class="font-serif-editorial text-[2.3rem] sm:text-[3.1rem] leading-[1.06] text-ink">
+          Tap a mode. Watch the phone re-score the menu.
+        </h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-        {features.map((f) => (
-          <div class="bg-white border border-gray-200 rounded-2xl p-8">
-            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-              {f.icon === "scan" && <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9V5a2 2 0 012-2h4M3 15v4a2 2 0 002 2h4m8-18h4a2 2 0 012 2v4m0 6v4a2 2 0 01-2 2h-4" /></svg>}
-              {f.icon === "nutrition" && <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>}
-              {f.icon === "heart" && <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>}
-              {f.icon === "history" && <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Mode Selector List -->
+        <div class="lg:col-span-5 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-5 px-5 lg:mx-0 lg:px-0" role="tablist">
+          {bodyModes.map((mode, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-mode-tab={mode.id}
+              aria-selected={idx === 0 ? "true" : "false"}
+              class={`mode-tab flex-shrink-0 lg:flex-shrink text-left px-4 py-3.5 border rounded-[4px] transition-all cursor-pointer flex items-baseline justify-between gap-3 ${
+                idx === 0
+                  ? "bg-surface border-ink text-ink shadow-xs"
+                  : "bg-transparent border-hairline text-ink-muted hover:border-ink/40 hover:text-ink"
+              }`}
+            >
+              <span class="flex items-baseline gap-3">
+                <span class="text-[12px] font-mono text-ink-faint">{mode.num}</span>
+                <span class="text-[15px] font-medium whitespace-nowrap lg:whitespace-normal">{mode.title}</span>
+              </span>
+              <span class="hidden lg:inline text-[11px] font-mono text-ink-faint">{mode.topPick.score}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Visual Phone Mockup + Editorial Detail for Selected Mode -->
+        <div class="lg:col-span-7">
+          {bodyModes.map((mode, idx) => (
+            <div
+              data-mode-panel={mode.id}
+              class={`mode-panel ${idx === 0 ? "grid stage-enter" : "hidden"} grid-cols-1 md:grid-cols-12 gap-7 items-center bg-surface border border-hairline rounded-[6px] p-6 sm:p-8`}
+            >
+              <!-- Mini iPhone Screen showing Real Dish Photo for This Mode -->
+              <div class="md:col-span-6 flex justify-center">
+                <div class="phone-frame w-[245px]">
+                  <div class="phone-screen bg-paper">
+                    <div class="px-4 pt-2 pb-1.5 flex items-center justify-between text-[10px] font-medium text-ink">
+                      <span>9:41</span>
+                      <div class="phone-island !w-14 !h-3.5"></div>
+                      <span>5G</span>
+                    </div>
+                    <div class="relative h-[138px]">
+                      <img src={mode.image} alt={mode.topPick.name} class="w-full h-full object-cover" />
+                      <span class="absolute top-2.5 left-2.5 bg-paper/92 text-ink text-[10px] font-semibold px-2 py-0.5 rounded-[3px]">
+                        {mode.title}
+                      </span>
+                      <span class="absolute bottom-2.5 right-2.5 bg-accent text-white text-[11px] font-semibold px-2 py-0.5 rounded-[3px]">
+                        {mode.topPick.score} / 10
+                      </span>
+                    </div>
+                    <div class="p-3.5">
+                      <p class="text-[10px] uppercase tracking-wider text-accent font-semibold">Top Pick</p>
+                      <p class="text-[13.5px] font-semibold text-ink mt-0.5 leading-snug">{mode.topPick.name}</p>
+                      <p class="text-[11px] text-ink-muted mt-0.5">{mode.topPick.macros}</p>
+
+                      <div class="mt-3 pt-2.5 border-t border-hairline">
+                        <div class="flex items-center justify-between text-[11px]">
+                          <span class="font-semibold text-ink">{mode.flagged.name}</span>
+                          <span class={`font-semibold ${mode.flagged.status === "Avoid" ? "text-danger" : "text-warn"}`}>{mode.flagged.status}</span>
+                        </div>
+                        <p class="text-[10.5px] text-ink-muted mt-0.5 leading-snug">{mode.flagged.swap}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Clean Mode Summary & Authority -->
+              <div class="md:col-span-6">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+                  Mode {mode.num} · {mode.authority}
+                </p>
+                <h3 class="font-serif-editorial text-3xl text-ink mt-1.5">{mode.title}</h3>
+                <p class="mt-3 text-[14.5px] text-ink-muted leading-relaxed">
+                  {mode.summary}
+                </p>
+                <div class="mt-5 p-3.5 bg-paper border border-hairline rounded-[4px]">
+                  <p class="text-[11px] uppercase tracking-wider text-ink-faint">Why It Flags Dishes</p>
+                  <p class="text-[13px] text-ink mt-1 leading-snug">{mode.flagged.reason}</p>
+                </div>
+              </div>
             </div>
-            <h3 class="font-['Poppins'] text-lg font-bold text-text-main">{f.title}</h3>
-            <p class="mt-2 text-text-secondary">{f.desc}</p>
-          </div>
-        ))}
-      </div>
-
-      <!-- Diet tags -->
-      <div class="mt-12 text-center">
-        <p class="text-sm text-text-secondary mb-4">Works with your dietary preferences:</p>
-        <div class="flex flex-wrap justify-center gap-2">
-          {diets.map((diet) => (
-            <span class="px-4 py-1.5 rounded-full bg-primary-light text-primary-dark text-sm font-medium">{diet}</span>
           ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TESTIMONIALS — double carousel -->
-  <section class="py-16 sm:py-24 bg-white overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-12">
-        <h2 class="font-['Poppins'] text-3xl sm:text-4xl font-bold text-text-main">Loved by Every Kind of Eater</h2>
-        <p class="mt-4 text-lg text-text-secondary">Personalized for your diet, your goals, your life.</p>
-      </div>
-    </div>
+  <!-- INTERACTIVE PHONE MOCKUPS: DAILY CHECK-IN + BILINGUAL WAITER HACKS -->
+  <section id="interactive-phones" class="py-20 sm:py-24 border-b border-hairline bg-surface">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch reveal">
 
-    <!-- Row 1 — scrolls left -->
-    <div class="relative mb-6">
-      <div class="testimonial-track-left flex gap-5 w-max">
-        {[...testimonials.slice(0, 5), ...testimonials.slice(0, 5)].map((t) => (
-          <div class="flex-shrink-0 w-[340px] bg-gray-50 border border-border rounded-2xl p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold text-sm flex items-center justify-center">{t.avatar}</div>
-              <div>
-                <p class="font-semibold text-text-main text-sm">{t.name}</p>
-                <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary-dark text-xs font-semibold">{t.tag}</span>
-              </div>
-              <div class="ml-auto flex gap-0.5">
-                {[1,2,3,4,5].map(() => (
-                  <svg class="w-4 h-4 text-score-yellow" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                ))}
+      <!-- Left: Interactive "How Do You Feel?" + Post-Meal AI Learning -->
+      <div class="bg-paper border border-hairline rounded-[6px] p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p class="text-[12px] uppercase tracking-[0.16em] text-accent font-semibold mb-2">
+            Symptom Check-In · AI Learns From You
+          </p>
+          <h3 class="font-serif-editorial text-3xl text-ink">
+            Tap how you feel — before or after eating.
+          </h3>
+          <p class="mt-2 text-[13.5px] text-ink-muted leading-relaxed">
+            Log symptoms like <strong>bloated</strong> or <strong>itchy</strong> after a meal. Clean Plate learns your personal trigger patterns and warns you automatically on future menus.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            {feelings.map((f, idx) => (
+              <button
+                type="button"
+                data-feeling-btn={f.id}
+                class={`feeling-btn px-3 py-2 text-[12.5px] font-medium border rounded-[4px] transition-all cursor-pointer ${
+                  idx === 0
+                    ? "bg-ink text-white border-ink"
+                    : "bg-surface text-ink-muted border-hairline hover:border-ink/40 hover:text-ink"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-5">
+          {feelings.map((f, idx) => (
+            <div data-feeling-panel={f.id} class={`feeling-panel ${idx === 0 ? "block stage-enter" : "hidden"} bg-surface border border-hairline rounded-[5px] overflow-hidden`}>
+              <div class="grid grid-cols-1 sm:grid-cols-12">
+                <img src={f.image} alt={f.dish} class="sm:col-span-5 w-full h-[160px] sm:h-full object-cover" />
+                <div class="sm:col-span-7 p-4 flex flex-col justify-center">
+                  <p class="text-[10px] uppercase tracking-wider text-accent font-semibold">{f.tag}</p>
+                  <p class="text-[15px] font-semibold text-ink mt-0.5">{f.dish}</p>
+                  <p class="text-[12px] font-mono text-ink-muted mt-0.5">{f.macros}</p>
+                  <p class="text-[12.5px] text-ink-muted mt-2 leading-snug">{f.shift}</p>
+                  <p class="mt-2.5 pt-2 border-t border-hairline text-[11.5px] font-medium text-ink">{f.learned}</p>
+                </div>
               </div>
             </div>
-            <p class="text-text-secondary text-sm leading-relaxed">"{t.text}"</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
 
-    <!-- Row 2 — scrolls right -->
-    <div class="relative">
-      <div class="testimonial-track-right flex gap-5 w-max">
-        {[...testimonials.slice(5, 10), ...testimonials.slice(5, 10)].map((t) => (
-          <div class="flex-shrink-0 w-[340px] bg-gray-50 border border-border rounded-2xl p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold text-sm flex items-center justify-center">{t.avatar}</div>
+      <!-- Right: Bilingual Waiter Hack with Real Food Photo -->
+      <div class="bg-paper border border-hairline rounded-[6px] p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p class="text-[12px] uppercase tracking-[0.16em] text-accent font-semibold mb-2">
+            Bilingual Show-to-Waiter
+          </p>
+          <h3 class="font-serif-editorial text-3xl text-ink">
+            Customize any dish abroad in 1 tap.
+          </h3>
+        </div>
+
+        <div class="mt-6 bg-surface border border-hairline rounded-[5px] overflow-hidden">
+          <div class="relative h-[135px]">
+            <img src="/images/food-seabass.jpg" alt="Italian sea bass dish" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
               <div>
-                <p class="font-semibold text-text-main text-sm">{t.name}</p>
-                <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary-dark text-xs font-semibold">{t.tag}</span>
+                <p class="text-[14px] font-semibold">Salmone al Burro con Patate</p>
+                <p class="text-[11px] text-white/80">Score 5.8 → 8.9 with swap</p>
               </div>
-              <div class="ml-auto flex gap-0.5">
-                {[1,2,3,4,5].map(() => (
-                  <svg class="w-4 h-4 text-score-yellow" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                ))}
+              <div class="inline-flex rounded-[3px] overflow-hidden border border-white/30 text-[11px] font-medium">
+                <button type="button" id="lang-en" class="px-2.5 py-1 bg-white text-ink cursor-pointer">EN</button>
+                <button type="button" id="lang-it" class="px-2.5 py-1 bg-black/50 text-white cursor-pointer">Show Waiter (IT)</button>
               </div>
             </div>
-            <p class="text-text-secondary text-sm leading-relaxed">"{t.text}"</p>
           </div>
-        ))}
+          <div class="p-4">
+            <p id="waiter-script" class="font-serif-editorial text-[1.35rem] leading-snug text-ink">
+              "Could I have the fish grilled with olive oil instead of butter, and swap the potatoes for steamed greens?"
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SCREENSHOTS -->
-  <section class="py-16 sm:py-24 bg-gray-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-12">
-        <h2 class="font-['Poppins'] text-3xl sm:text-4xl font-bold text-text-main">See It in Action</h2>
-      </div>
-      <div class="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide justify-center">
-        {["/images/screen1.png", "/images/screen4.png", "/images/screen3.png", "/images/screen2.png"].map((src, i) => (
-          <div class="flex-shrink-0 w-[200px] sm:w-[220px] snap-center">
-            <div class="bg-black rounded-[2rem] p-2 shadow-lg">
-              <div class="rounded-[1.6rem] overflow-hidden">
-                <img src={src} alt={`App screenshot ${i + 1}`} width="400" height="867" class="w-full h-auto" loading="lazy" />
-              </div>
-            </div>
-          </div>
-        ))}
+  <!-- COMPACT OFFICIAL GUIDELINES -->
+  <section id="sources" class="py-18 sm:py-22 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-[12px] uppercase tracking-[0.16em] text-accent font-semibold mb-2">
+            Official Guidelines
+          </p>
+          <h2 class="font-serif-editorial text-[2.2rem] sm:text-[2.8rem] leading-[1.08] text-ink">
+            Deterministic safety checks, not raw AI guesses.
+          </h2>
+        </div>
+        <p class="text-[13px] text-ink-faint max-w-sm">
+          Informational guidance only — not medical advice. Always confirm ingredients and allergens with your server.
+        </p>
       </div>
 
-      <!-- CTA after screenshots -->
-      <div class="mt-12 text-center">
-        <p class="font-['Poppins'] font-bold text-xl text-text-main mb-5">Ready to eat smarter?</p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a href={appStoreUrl} class="inline-block hover:opacity-80 transition-opacity">
-            <img src="/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" class="h-[50px] w-auto" />
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-l border-hairline">
+        {officialSources.map((src) => (
+          <a href={src.url} target="_blank" rel="noopener noreferrer" class="p-4 border-r border-b border-hairline bg-surface hover:bg-accent-tint/50 transition-colors block">
+            <p class="font-mono text-[12px] font-semibold text-ink">{src.authority} ↗</p>
+            <p class="text-[12px] text-ink-muted mt-1 leading-snug">{src.scope}</p>
           </a>
-          <a href={playStoreUrl} class="inline-block hover:opacity-80 transition-opacity">
-            <img src="/images/google-play-badge.svg" alt="Get it on Google Play" width="168" height="50" class="h-[50px] w-auto" />
-          </a>
-        </div>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- PRICING -->
-  <section id="pricing" class="py-16 sm:py-24 bg-white">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-      <h2 class="font-['Poppins'] text-3xl sm:text-4xl font-bold text-text-main">Simple, Transparent Pricing</h2>
-      <p class="mt-4 text-lg text-text-secondary">Start with a 7-day free trial. Cancel anytime.</p>
-
-      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-lg mx-auto">
-        <!-- Monthly -->
-        <div class="border-2 border-border rounded-2xl p-6 text-left">
-          <h3 class="font-['Poppins'] font-bold text-text-main">Monthly</h3>
-          <div class="mt-3">
-            <span class="text-3xl font-bold text-text-main">$9.99</span>
-            <span class="text-text-secondary">/month</span>
-          </div>
-          <ul class="mt-5 space-y-3 text-sm text-text-secondary">
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Unlimited scans</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> USDA nutrition data</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Personalized scores</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Full scan history</li>
-          </ul>
-        </div>
-
-        <!-- Annual -->
-        <div class="border-2 border-primary rounded-2xl p-6 text-left relative bg-primary-light/30">
-          <div class="absolute -top-3 right-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Save 42%</div>
-          <h3 class="font-['Poppins'] font-bold text-primary-dark">Annual</h3>
-          <div class="mt-3">
-            <span class="text-3xl font-bold text-text-main">$69.99</span>
-            <span class="text-text-secondary">/year</span>
-          </div>
-          <p class="text-sm text-primary-dark mt-1">$5.83/month</p>
-          <ul class="mt-4 space-y-3 text-sm text-text-secondary">
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Everything in Monthly</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Best value</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Priority support</li>
-          </ul>
-        </div>
+  <section id="pricing" class="py-20 sm:py-24 border-b border-hairline bg-surface">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+      <div class="text-center max-w-xl mx-auto">
+        <p class="text-[12px] uppercase tracking-[0.16em] text-accent font-semibold mb-2">
+          Simple Pricing
+        </p>
+        <h2 class="font-serif-editorial text-[2.4rem] sm:text-[3rem] leading-[1.06] text-ink">
+          Try 1 menu scan free. Stay if you love it.
+        </h2>
       </div>
 
-      <!-- Prominent free trial + cancel -->
-      <div class="mt-10 bg-primary/5 border-2 border-primary/20 rounded-2xl p-6 max-w-md mx-auto">
-        <p class="font-['Poppins'] font-bold text-lg text-text-main">Start your 7-Day Free Trial</p>
-        <p class="text-primary-dark font-semibold mt-1">Cancel anytime. You won't be charged during the trial.</p>
-        <div class="mt-5 flex flex-wrap justify-center gap-4">
-          <a href={appStoreUrl} class="inline-block hover:opacity-80 transition-opacity">
-            <img src="/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" class="h-[44px] w-auto" />
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-paper border border-hairline rounded-[6px] p-7 flex flex-col justify-between">
+          <div>
+            <p class="text-[12px] uppercase tracking-[0.14em] text-ink-faint font-semibold">Monthly</p>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span class="font-serif-editorial text-5xl text-ink">$9.99</span>
+              <span class="text-[14px] text-ink-muted">/ month</span>
+            </div>
+            <p class="mt-1.5 text-[13px] text-ink-muted">7-day free trial · Cancel anytime.</p>
+          </div>
+          <a href="#waitlist" class="mt-7 block w-full text-center border border-ink text-ink hover:bg-ink hover:text-white text-[14px] font-medium py-3 rounded-[4px] transition-colors">
+            Start 7-Day Free Trial
           </a>
-          <a href={playStoreUrl} class="inline-block hover:opacity-80 transition-opacity">
-            <img src="/images/google-play-badge.svg" alt="Get it on Google Play" width="168" height="50" class="h-[44px] w-auto" />
+        </div>
+
+        <div class="bg-ink text-white border border-ink rounded-[6px] p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-[12px] uppercase tracking-[0.14em] text-white/70 font-semibold">Annual</p>
+              <span class="text-[11px] uppercase tracking-[0.12em] font-semibold bg-accent text-white px-2.5 py-0.5 rounded-[3px]">
+                Save 58%
+              </span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span class="font-serif-editorial text-5xl text-white">$49.99</span>
+              <span class="text-[14px] text-white/70">/ year</span>
+            </div>
+            <p class="mt-1.5 text-[13px] text-white/75">$4.17/month billed annually · 7-day free trial.</p>
+          </div>
+          <a href="#waitlist" class="mt-7 block w-full text-center bg-accent hover:bg-accent-dark text-white text-[14px] font-medium py-3 rounded-[4px] transition-colors">
+            Start 7-Day Free Trial
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="py-16 sm:py-24 bg-gray-50">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-12">
-        <h2 class="font-['Poppins'] text-3xl sm:text-4xl font-bold text-text-main">Frequently Asked Questions</h2>
-      </div>
-
-      <div class="space-y-4">
-        {faqs.map((faq) => (
-          <details class="group bg-white rounded-xl border border-border overflow-hidden">
-            <summary class="flex items-center justify-between cursor-pointer px-6 py-5 text-left font-semibold text-text-main hover:bg-gray-50 transition-colors">
-              {faq.q}
-              <svg class="w-5 h-5 text-text-light flex-shrink-0 ml-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+  <!-- FAQ + WAITLIST -->
+  <section id="faq" class="py-18 sm:py-22 border-b border-hairline">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 reveal">
+      <h2 class="font-serif-editorial text-[2.2rem] sm:text-[2.7rem] text-ink mb-6">Common questions</h2>
+      <div class="divide-y divide-hairline border-t border-b border-hairline">
+        {faqs.map((item) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[15.5px] font-medium text-ink">
+              <span>{item.q}</span>
+              <span class="text-ink-faint group-open:rotate-45 transition-transform text-xl leading-none">+</span>
             </summary>
-            <div class="px-6 pb-5 text-text-secondary">
-              {faq.a}
-            </div>
+            <p class="mt-2.5 text-[14.5px] text-ink-muted leading-relaxed pr-6">{item.a}</p>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- FINAL CTA -->
-  <section class="py-16 sm:py-24 bg-gray-900">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-      <h2 class="font-['Poppins'] text-3xl sm:text-4xl font-bold text-white">Stop Guessing.<br />Start Eating Clean.</h2>
-      <p class="mt-4 text-lg text-gray-400">Join thousands making smarter dining decisions with AI.</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a href={appStoreUrl} class="inline-block hover:opacity-90 transition-opacity">
-          <img src="/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" class="h-[54px] w-auto" />
-        </a>
-        <a href={playStoreUrl} class="inline-block hover:opacity-90 transition-opacity">
-          <img src="/images/google-play-badge.svg" alt="Get it on Google Play" width="168" height="50" class="h-[54px] w-auto" />
-        </a>
-      </div>
-      <p class="mt-5 text-white font-semibold">7-Day Free Trial · Cancel Anytime</p>
-      <p class="mt-2 text-sm text-white/60">Free download. Available on iOS and Android.</p>
+  <section id="waitlist" class="py-18 sm:py-22 bg-surface">
+    <div class="max-w-xl mx-auto px-5 sm:px-8 text-center reveal">
+      <h2 class="font-serif-editorial text-[2.4rem] sm:text-[3rem] leading-[1.06] text-ink">
+        Dine out with clarity tonight.
+      </h2>
+      <form id="waitlist-form" class="mt-7 flex flex-col sm:flex-row gap-3">
+        <input
+          type="email"
+          required
+          placeholder="you@example.com"
+          class="flex-1 bg-paper border border-hairline focus:border-ink rounded-[4px] px-4 py-3 text-[14px] text-ink outline-none"
+        />
+        <button type="submit" class="bg-ink hover:bg-accent text-white text-[14px] font-medium px-6 py-3 rounded-[4px] transition-colors cursor-pointer">
+          Get iOS Link
+        </button>
+      </form>
+      <p id="waitlist-msg" class="mt-3 text-[13px] text-accent hidden">
+        You're on the list — we'll send your download link at launch.
+      </p>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="bg-text-main py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div class="flex items-center gap-2">
-          <img src="/images/logo.svg" alt="Clean Plate" width="28" height="28" class="rounded-md" />
-          <span class="font-['Poppins'] font-bold text-white">Clean Plate AI</span>
-        </div>
-        <div class="flex gap-6 text-sm text-gray-400">
-          <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
-          <a href="mailto:support@cleanplateai.com" class="hover:text-white transition-colors">Support</a>
-        </div>
+  <footer class="border-t border-hairline py-9 bg-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-ink-faint">
+      <div class="flex items-center gap-2.5">
+        <img src="/images/logo.svg" alt="Clean Plate" width="22" height="22" class="rounded-[3px]" />
+        <span class="text-ink font-medium">Clean Plate</span>
+        <span>· © 2026 Pxl Studio</span>
       </div>
-      <div class="mt-8 pt-8 border-t border-gray-700 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-sm text-gray-500">&copy; 2026 pxl Studio. All rights reserved.</p>
-        <div class="flex gap-4">
-          <a href="https://tiktok.com/@cleanplateai" target="_blank" rel="noopener" class="text-gray-500 hover:text-white transition-colors" aria-label="TikTok">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.88-2.88 2.89 2.89 0 012.88-2.88c.28 0 .56.04.82.12v-3.5a6.37 6.37 0 00-.82-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 0010.86 4.48 6.34 6.34 0 001.86-4.48V8.74a8.18 8.18 0 004.72 1.5V6.69z" /></svg>
-          </a>
-          <a href="https://instagram.com/cleanplateai" target="_blank" rel="noopener" class="text-gray-500 hover:text-white transition-colors" aria-label="Instagram">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" /></svg>
-          </a>
-        </div>
+      <div class="flex items-center gap-6">
+        <a href="/privacy" class="hover:text-ink transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-ink transition-colors">Terms</a>
+        <a href="/support" class="hover:text-ink transition-colors">Support</a>
       </div>
     </div>
   </footer>
 
-  <!-- Waitlist form script -->
   <script>
-    const btn = document.getElementById('waitlist-btn');
-    const input = document.getElementById('waitlist-email') as HTMLInputElement;
-    const msg = document.getElementById('waitlist-msg');
+    // 1. Mobile Hamburger Menu
+    const toggleBtn = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const closeMenu = () => {
+      mobileNav?.classList.remove('open');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+      toggleBtn?.setAttribute('aria-expanded', 'false');
+    };
+    toggleBtn?.addEventListener('click', () => {
+      const isOpen = mobileNav?.classList.toggle('open');
+      iconOpen?.classList.toggle('hidden', Boolean(isOpen));
+      iconClose?.classList.toggle('hidden', !isOpen);
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    document.querySelectorAll('.mobile-link').forEach((l) => l.addEventListener('click', closeMenu));
 
-    btn?.addEventListener('click', async () => {
-      const email = input?.value?.trim();
-      if (!email || !email.includes('@')) {
-        if (msg) {
-          msg.textContent = 'Please enter a valid email address.';
-          msg.className = 'mt-3 text-sm text-score-red';
-          msg.classList.remove('hidden');
-        }
-        return;
-      }
+    // 2. Live Looping Hero Dual-Phone Animation (Safe + Avoid X + Caution !)
+    const heroStates = [
+      {
+        mode: 'Weight Loss · GLP-1',
+        feel: 'Feeling: Bloated',
+        status: 'Flagged Avoid · Burger Spot',
+        sub: '1,140 kcal · Deep-fried & heavy sauce detected',
+        bar: '100%',
+        img: '/images/food-burger.jpg',
+        verdict: 'avoid',
+        badge: '2.4 / 10',
+        tag: '✕ Avoid for GLP-1',
+        dish: 'Double Cheeseburger & Fries',
+        macros: '1,140 kcal · 54g fat · High sodium',
+        flagDish: 'Better Pick on Menu',
+        flagReason: 'Grilled Chicken Wrap (no mayo) scores 8.6 / 10.',
+        swap: '"Single grilled chicken sandwich, no mayo, side salad."',
+      },
+      {
+        mode: 'Blood Sugar · PCOS',
+        feel: 'Feeling: Low Energy',
+        status: 'Caution · Asian Rice Cafe',
+        sub: 'White rice + sweet glaze spikes glucose',
+        bar: '72%',
+        img: '/images/food-rice-bowl.jpg',
+        verdict: 'caution',
+        badge: '6.2 / 10',
+        tag: '⚠ Caution · Needs Swap',
+        dish: 'Sesame Chicken & White Rice Bowl',
+        macros: '690 kcal · 36g P · 78g refined carbs',
+        flagDish: '1-Tap Upgrade → 8.9',
+        flagReason: 'Half rice + double edamame keeps glucose steady.',
+        swap: '"Sauce on the side, half rice, extra edamame & greens."',
+      },
+      {
+        mode: 'Pregnancy Safe',
+        feel: 'Feeling: Light Appetite',
+        status: 'Top Pick Verified · 3.6 sec',
+        sub: 'Low-mercury & pasteurized · FDA & NHS checked',
+        bar: '100%',
+        img: '/images/food-salmon.jpg',
+        verdict: 'safe',
+        badge: '9.4 / 10',
+        tag: '✓ #1 Safe Pick',
+        dish: 'Herb-Roasted Salmon & Quinoa',
+        macros: '430 kcal · 40g protein · Low-mercury',
+        flagDish: 'Classic Caesar Salad',
+        flagReason: 'Raw egg dressing flagged in Pregnancy Safe.',
+        swap: '"Dressing on the side with lemon & olive oil instead."',
+      },
+    ];
 
-      if (btn) {
-        btn.textContent = 'Sending...';
-        btn.setAttribute('disabled', 'true');
-        btn.classList.add('opacity-60');
-      }
+    let heroIdx = 0;
+    const stepBtns = document.querySelectorAll<HTMLButtonElement>('[data-hero-step]');
+    const applyHeroStep = (idx: number) => {
+      heroIdx = idx;
+      const s = heroStates[idx];
+      const setText = (id: string, val: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setText('hero-p1-mode', s.mode);
+      setText('hero-p1-feel', s.feel);
+      setText('hero-p1-status', s.status);
+      setText('hero-p1-sub', s.sub);
+      setText('hero-p2-badge', s.badge);
+      setText('hero-p2-tag', s.tag);
+      setText('hero-p2-dish', s.dish);
+      setText('hero-p2-macros', s.macros);
+      setText('hero-p2-flag-dish', s.flagDish);
+      setText('hero-p2-flag-reason', s.flagReason);
+      setText('hero-p2-swap', s.swap);
+      const bar = document.getElementById('hero-p1-bar');
+      if (bar) bar.style.width = s.bar;
+      const img = document.getElementById('hero-p2-img') as HTMLImageElement | null;
+      if (img) img.src = s.img;
 
-      try {
-        const res = await fetch('https://formspree.io/f/mlgzrwaj', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ email }),
-        });
+      const overlay = document.getElementById('hero-p2-overlay');
+      const stamp = document.getElementById('hero-p2-stamp');
+      const badge = document.getElementById('hero-p2-badge');
+      const tag = document.getElementById('hero-p2-tag');
 
-        if (res.ok) {
-          if (msg) {
-            msg.textContent = "You're on the list! We'll notify you when Clean Plate launches.";
-            msg.className = 'mt-3 text-sm text-primary font-medium';
-            msg.classList.remove('hidden');
-          }
-          if (input) input.value = '';
-          if (btn) btn.textContent = 'Joined!';
+      if (overlay && stamp) {
+        if (s.verdict === 'avoid') {
+          overlay.classList.remove('hidden');
+          stamp.textContent = '✕ AVOID';
+          stamp.className = 'inline-flex items-center gap-1.5 bg-danger text-white text-[11px] lg:text-[13px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-[4px] shadow-lg border border-white/50';
+        } else if (s.verdict === 'caution') {
+          overlay.classList.remove('hidden');
+          stamp.textContent = '⚠ CAUTION';
+          stamp.className = 'inline-flex items-center gap-1.5 bg-[#B45309] text-white text-[11px] lg:text-[13px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-[4px] shadow-lg border border-white/50';
         } else {
-          throw new Error('Failed');
-        }
-      } catch {
-        if (msg) {
-          msg.textContent = 'Something went wrong. Please try again.';
-          msg.className = 'mt-3 text-sm text-score-red';
-          msg.classList.remove('hidden');
-        }
-        if (btn) {
-          btn.textContent = 'Notify Me';
-          btn.removeAttribute('disabled');
-          btn.classList.remove('opacity-60');
+          overlay.classList.add('hidden');
         }
       }
+      if (badge) {
+        badge.className = s.verdict === 'avoid'
+          ? 'text-[9px] lg:text-[10px] font-semibold text-danger bg-danger-tint px-1.5 py-0.5 rounded-[3px] flex-shrink-0'
+          : s.verdict === 'caution'
+            ? 'text-[9px] lg:text-[10px] font-semibold text-warn bg-warn-tint px-1.5 py-0.5 rounded-[3px] flex-shrink-0'
+            : 'text-[9px] lg:text-[10px] font-semibold text-accent bg-accent-tint px-1.5 py-0.5 rounded-[3px] flex-shrink-0';
+      }
+      if (tag) {
+        tag.className = s.verdict === 'avoid'
+          ? 'absolute bottom-1.5 left-1.5 bg-danger text-white px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold'
+          : s.verdict === 'caution'
+            ? 'absolute bottom-1.5 left-1.5 bg-[#B45309] text-white px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold'
+            : 'absolute bottom-1.5 left-1.5 bg-paper/92 backdrop-blur-sm px-1.5 py-0.5 rounded-[2px] text-[9px] lg:text-[10px] font-semibold text-accent';
+      }
+
+      stepBtns.forEach((btn) => {
+        const active = Number(btn.dataset.heroStep) === idx;
+        btn.className = active
+          ? 'hero-step-btn text-left px-3 py-2 border border-ink bg-surface rounded-[4px] cursor-pointer transition-all'
+          : 'hero-step-btn text-left px-3 py-2 border border-hairline bg-paper rounded-[4px] cursor-pointer transition-all';
+      });
+    };
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyHeroStep(Number(btn.dataset.heroStep || 0)));
+    });
+    applyHeroStep(0);
+    setInterval(() => applyHeroStep((heroIdx + 1) % heroStates.length), 4200);
+
+    // 3. Interactive 6 Body & Life Modes Phone Stage
+    const modeTabs = document.querySelectorAll<HTMLButtonElement>('[data-mode-tab]');
+    const modePanels = document.querySelectorAll<HTMLElement>('[data-mode-panel]');
+    modeTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.modeTab;
+        modeTabs.forEach((t) => {
+          const active = t.dataset.modeTab === target;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = `mode-tab flex-shrink-0 lg:flex-shrink text-left px-4 py-3.5 border rounded-[4px] transition-all cursor-pointer flex items-baseline justify-between gap-3 ${
+            active
+              ? 'bg-surface border-ink text-ink shadow-xs'
+              : 'bg-transparent border-hairline text-ink-muted hover:border-ink/40 hover:text-ink'
+          }`;
+        });
+        modePanels.forEach((p) => {
+          const active = p.dataset.modePanel === target;
+          p.classList.toggle('hidden', !active);
+          p.classList.toggle('grid', active);
+          if (active) {
+            p.classList.remove('stage-enter');
+            void p.offsetWidth;
+            p.classList.add('stage-enter');
+          }
+        });
+      });
     });
 
-    // Enter key support
-    input?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') btn?.click();
+    // 4. Interactive Daily Check-In
+    const feelingBtns = document.querySelectorAll<HTMLButtonElement>('[data-feeling-btn]');
+    const feelingPanels = document.querySelectorAll<HTMLElement>('[data-feeling-panel]');
+    feelingBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.feelingBtn;
+        feelingBtns.forEach((b) => {
+          const active = b.dataset.feelingBtn === target;
+          b.className = `feeling-btn px-3.5 py-2 text-[13px] font-medium border rounded-[4px] transition-all cursor-pointer ${
+            active
+              ? 'bg-ink text-white border-ink'
+              : 'bg-surface text-ink-muted border-hairline hover:border-ink/40 hover:text-ink'
+          }`;
+        });
+        feelingPanels.forEach((p) => {
+          const active = p.dataset.feelingPanel === target;
+          p.classList.toggle('hidden', !active);
+          if (active) {
+            p.classList.remove('stage-enter');
+            void p.offsetWidth;
+            p.classList.add('stage-enter');
+          }
+        });
+      });
     });
+
+    // 5. Bilingual Waiter Hack
+    const langEn = document.getElementById('lang-en');
+    const langIt = document.getElementById('lang-it');
+    const scriptEl = document.getElementById('waiter-script');
+    langEn?.addEventListener('click', () => {
+      if (scriptEl) scriptEl.textContent = '"Could I have the fish grilled with olive oil instead of butter, and swap the potatoes for steamed greens?"';
+      langEn.className = 'px-2.5 py-1 bg-white text-ink cursor-pointer';
+      if (langIt) langIt.className = 'px-2.5 py-1 bg-black/50 text-white cursor-pointer';
+    });
+    langIt?.addEventListener('click', () => {
+      if (scriptEl) scriptEl.textContent = '"Potrei avere il pesce alla griglia con olio d\'oliva invece del burro, e sostituire le patate con verdure al vapore?"';
+      langIt.className = 'px-2.5 py-1 bg-white text-ink cursor-pointer';
+      if (langEn) langEn.className = 'px-2.5 py-1 bg-black/50 text-white cursor-pointer';
+    });
+
+    // 6. Scroll Reveal & Waitlist
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
+    const msg = document.getElementById('waitlist-msg');
+    form?.addEventListener('submit', (e) => { e.preventDefault(); form.reset(); msg?.classList.remove('hidden'); });
   </script>
-
-  <!-- Scrollbar + testimonial carousel animation -->
-  <style>
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
-    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @keyframes scroll-left {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @keyframes scroll-right {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0); }
-    }
-    .testimonial-track-left {
-      animation: scroll-left 40s linear infinite;
-    }
-    .testimonial-track-right {
-      animation: scroll-right 45s linear infinite;
-    }
-    .testimonial-track-left:hover,
-    .testimonial-track-right:hover {
-      animation-play-state: paused;
-    }
-  </style>
-
 </body>
 </html>

@@ -1,0 +1,194 @@
+{
+  "version": "2026-01",
+  "authorities": ["FDA", "CDC", "NHS", "ACOG"],
+  "rules": [
+    {
+      "id": "high-mercury-fish",
+      "severity": "avoid",
+      "scoreCap": 2,
+      "keywords": [
+        "swordfish",
+        "king mackerel",
+        "shark",
+        "tilefish",
+        "bigeye tuna",
+        "ahi tuna",
+        "bluefin tuna",
+        "marlin",
+        "orange roughy"
+      ],
+      "authorities": ["FDA", "ACOG"],
+      "warning": "High-mercury fish should be avoided during pregnancy per FDA/EPA and ACOG fish advice."
+    },
+    {
+      "id": "raw-undercooked-seafood",
+      "severity": "avoid",
+      "scoreCap": 2,
+      "keywords": [
+        "tartare",
+        "sushi",
+        "sashimi",
+        "ceviche",
+        "poke",
+        "crudo",
+        "tiradito",
+        "carpaccio",
+        "raw oyster",
+        "oysters",
+        "raw clam",
+        "raw scallop",
+        "cold smoked salmon",
+        "lox",
+        "gravadlax"
+      ],
+      "authorities": ["FDA", "CDC", "NHS"],
+      "warning": "Raw or undercooked fish/shellfish carries foodborne illness risk during pregnancy (FDA / CDC / NHS)."
+    },
+    {
+      "id": "unpasteurized-soft-cheese",
+      "severity": "avoid",
+      "scoreCap": 2,
+      "keywords": [
+        "brie",
+        "camembert",
+        "gorgonzola",
+        "roquefort",
+        "stilton",
+        "queso fresco",
+        "queso blanco",
+        "queso panela",
+        "blue cheese",
+        "unpasteurized"
+      ],
+      "authorities": ["CDC", "NHS", "FDA"],
+      "warning": "Soft mold-ripened or unpasteurized cheeses carry Listeria risk during pregnancy unless cooked steaming hot (CDC / NHS / FDA)."
+    },
+    {
+      "id": "deli-cured-meats",
+      "severity": "avoid",
+      "scoreCap": 2,
+      "keywords": [
+        "deli meat",
+        "cold cut",
+        "charcuterie",
+        "prosciutto",
+        "salami",
+        "mortadella",
+        "jamon",
+        "jamón",
+        "cured meat",
+        "bresaola",
+        "chorizo",
+        "pastrami"
+      ],
+      "authorities": ["CDC", "NHS"],
+      "warning": "Cold cured or deli meats carry Listeria risk in pregnancy unless heated until steaming hot (CDC / NHS)."
+    },
+    {
+      "id": "liver-pate",
+      "severity": "avoid",
+      "scoreCap": 2,
+      "keywords": [
+        "liver",
+        "pate",
+        "paté",
+        "pâté",
+        "foie gras",
+        "liverwurst"
+      ],
+      "authorities": ["NHS", "CDC"],
+      "warning": "Liver and pâté contain high vitamin A and potential Listeria risk; avoid during pregnancy (NHS / CDC)."
+    },
+    {
+      "id": "alcohol-beverages",
+      "severity": "avoid",
+      "scoreCap": 1,
+      "keywords": [
+        "cocktail",
+        "margarita",
+        "sangria",
+        "martini",
+        "mojito",
+        "negroni",
+        "prosecco",
+        "champagne",
+        "sake",
+        "wine",
+        "beer",
+        "vodka",
+        "tequila",
+        "gin",
+        "whiskey",
+        "bourbon",
+        "rum"
+      ],
+      "authorities": ["CDC", "NHS", "ACOG"],
+      "warning": "No level of alcohol is considered safe during pregnancy (CDC / NHS / ACOG)."
+    },
+    {
+      "id": "raw-egg-explicit",
+      "severity": "avoid",
+      "scoreCap": 2,
+      "keywords": [
+        "raw egg",
+        "runny egg",
+        "runny yolk",
+        "eggnog",
+        "steak tartare"
+      ],
+      "authorities": ["FDA", "CDC", "NHS"],
+      "warning": "Raw or undercooked eggs carry Salmonella risk during pregnancy (FDA / CDC / NHS)."
+    },
+    {
+      "id": "raw-sprouts-unpasteurized-juice",
+      "severity": "avoid",
+      "scoreCap": 2,
+      "keywords": [
+        "raw sprouts",
+        "alfalfa sprouts",
+        "bean sprouts",
+        "unpasteurized juice",
+        "fresh cider"
+      ],
+      "authorities": ["FDA", "CDC"],
+      "warning": "Raw sprouts and unpasteurized juices should be avoided during pregnancy (FDA / CDC)."
+    },
+    {
+      "id": "raw-egg-classic-preparations",
+      "severity": "caution",
+      "scoreCap": 5,
+      "keywords": [
+        "caesar",
+        "tiramisu",
+        "aioli",
+        "hollandaise",
+        "bearnaise",
+        "béarnaise",
+        "carbonara",
+        "chocolate mousse",
+        "zabaglione"
+      ],
+      "authorities": ["FDA", "CDC", "NHS"],
+      "warning": "Classic preparation often uses raw or lightly cooked egg; ask your server if pasteurized eggs are used (FDA / CDC / NHS)."
+    },
+    {
+      "id": "high-caffeine",
+      "severity": "caution",
+      "scoreCap": 6,
+      "keywords": [
+        "espresso",
+        "double espresso",
+        "cold brew",
+        "matcha",
+        "energy drink",
+        "affogato",
+        "macchiato",
+        "americano",
+        "cappuccino",
+        "latte"
+      ],
+      "authorities": ["ACOG", "NHS"],
+      "warning": "Contains caffeine; ACOG and NHS recommend keeping total daily caffeine under 200 mg during pregnancy."
+    }
+  ]
+}

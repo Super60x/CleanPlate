@@ -1,0 +1,7 @@
+name = "cleanplate-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "CLEANPLATE_KV"
+id = "5f260105bba245cfa67d62ef34eddf19"

@@ -1,66 +1,78 @@
-import { Slot, useRouter, useSegments } from 'expo-router';
+import React, { useEffect } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
-import { ActivityIndicator, View, StyleSheet } from 'react-native';
-import { useFonts, Poppins_400Regular, Poppins_600SemiBold, Poppins_700Bold } from '@expo-google-fonts/poppins';
-import * as SplashScreen from 'expo-splash-screen';
-import { AuthProvider, useAuth } from '../contexts/AuthContext';
-import { SubscriptionProvider } from '../contexts/SubscriptionContext';
-import { Colors } from '../constants/colors';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ProfileProvider, useProfile } from '../src/contexts/ProfileContext';
+import { SubscriptionProvider } from '../src/contexts/SubscriptionContext';
+import { colors } from '../src/theme/tokens';
 
-SplashScreen.preventAutoHideAsync();
+if (typeof window !== 'undefined' && window.location?.search?.includes('reset=1')) {
+  try {
+    window.localStorage.clear();
+  } catch {
+    // ignore storage errors
+  }
+  window.history.replaceState({}, '', '/');
+}
 
-function RootLayoutNav() {
-  const { user, isInitialized } = useAuth();
-  const [fontsLoaded] = useFonts({ Poppins_400Regular, Poppins_600SemiBold, Poppins_700Bold });
+function RootNavigator() {
+  const { onboardingCompleted, isLoading } = useProfile();
   const segments = useSegments();
   const router = useRouter();
 
   useEffect(() => {
-    if (fontsLoaded) SplashScreen.hideAsync();
-  }, [fontsLoaded]);
+    if (isLoading) return;
 
-  useEffect(() => {
-    if (!isInitialized) return;
+    const firstSegment = segments[0];
+    const inOnboarding = firstSegment === '(onboarding)';
 
-    const inAuthGroup = segments[0] === '(auth)';
-
-    if (!user && !inAuthGroup) {
-      router.replace('/(auth)/onboarding');
-    } else if (user && inAuthGroup) {
-      router.replace('/(main)/home');
+    if (!onboardingCompleted && !inOnboarding) {
+      router.replace('/(onboarding)');
+    } else if (onboardingCompleted && (inOnboarding || !firstSegment)) {
+      router.replace('/(tabs)');
     }
-  }, [user, isInitialized, segments]);
+  }, [isLoading, onboardingCompleted, segments, router]);
 
-  if (!fontsLoaded) return null;
-
-  if (!isInitialized) {
+  if (isLoading) {
     return (
-      <View style={styles.loading}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
 
-  return <Slot />;
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.background },
+      }}
+    >
+      <Stack.Screen name="(onboarding)" />
+      <Stack.Screen name="(tabs)" />
+    </Stack>
+  );
 }
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <SubscriptionProvider>
-        <StatusBar style="dark" />
-        <RootLayoutNav />
-      </SubscriptionProvider>
-    </AuthProvider>
+    <SafeAreaProvider>
+      <ProfileProvider>
+        <SubscriptionProvider>
+          <StatusBar style="dark" />
+          <RootNavigator />
+        </SubscriptionProvider>
+      </ProfileProvider>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  loading: {
+  loadingContainer: {
     flex: 1,
-    justifyContent: 'center',
+    backgroundColor: colors.background,
     alignItems: 'center',
-    backgroundColor: Colors.background,
+    justifyContent: 'center',
   },
 });

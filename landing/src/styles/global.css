@@ -1,45 +1,153 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #16A34A;
-  --color-primary-dark: #15803D;
-  --color-primary-light: #F0FDF4;
-  --color-hero-bg: #FAFAFA;
-  --color-text-main: #111827;
-  --color-text-secondary: #6B7280;
-  --color-text-light: #9CA3AF;
-  --color-border: #F3F4F6;
+  --color-paper: #F8F7F3;
   --color-surface: #FFFFFF;
-  --color-score-green: #16A34A;
-  --color-score-yellow: #F59E0B;
-  --color-score-red: #EF4444;
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/poppins/v22/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/poppins/v22/pxiByp8kv8JHgFVrLDz8Z1xlFd2JQEk.woff2') format('woff2');
+  --color-ink: #141C16;
+  --color-ink-muted: #555E57;
+  --color-ink-faint: #848D86;
+  --color-hairline: #E3E1D8;
+  --color-accent: #1E7A4A;
+  --color-accent-dark: #165D38;
+  --color-accent-tint: #EFF5F1;
+  --color-warn: #8A4B08;
+  --color-warn-tint: #FBF5EE;
+  --color-danger: #9B2C2C;
+  --color-danger-tint: #FDF2F2;
+  /* Legacy aliases for privacy/terms/support subpages */
+  --color-primary: #1E7A4A;
+  --color-primary-dark: #165D38;
+  --color-primary-light: #EFF5F1;
+  --color-hero-bg: #F8F7F3;
+  --color-text-main: #141C16;
+  --color-text-secondary: #555E57;
+  --color-text-light: #848D86;
+  --color-border: #E3E1D8;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: var(--color-text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', system-ui, sans-serif;
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+/* Realistic slim iPhone bezel */
+.phone-frame {
+  background: #141715;
+  border-radius: 40px;
+  padding: 10px;
+  box-shadow:
+    0 24px 60px rgba(20, 28, 22, 0.16),
+    0 4px 14px rgba(20, 28, 22, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.phone-screen {
+  border-radius: 31px;
+  overflow: hidden;
+  background: #F8F7F3;
+  position: relative;
+}
+
+.phone-island {
+  width: 78px;
+  height: 20px;
+  background: #111312;
+  border-radius: 12px;
+  margin: 0 auto;
+}
+
+/* Live laser scan sweep inside Hero Phone 1 */
+@keyframes scanSweep {
+  0% {
+    top: 10%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    top: 82%;
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 10%;
+    opacity: 0;
+  }
+}
+
+.scan-beam {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #22B35E, transparent);
+  box-shadow: 0 0 14px 3px rgba(34, 179, 94, 0.55);
+  animation: scanSweep 3.4s ease-in-out infinite;
+}
+
+/* Subtle editorial scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-enter {
+  animation: stageEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mobile drawer animation */
+.mobile-drawer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.mobile-drawer.open {
+  max-height: 440px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .stage-enter,
+  .scan-beam {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
